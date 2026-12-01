@@ -89,7 +89,9 @@ const PERSON = {
 const SERVICE = {
   "@type": "ProfessionalService",
   "@id": `${URL_BASE}/#service`,
-  name: `${SITE.name} — Microsoft 365 consulting`,
+  name: `${SITE.name} — freelance SharePoint & Microsoft 365 consulting`,
+  description: "Freelance SharePoint development and Microsoft 365 consulting: SPFx, Power Apps, Power Automate, migrations, InfoPath retirement and tenant security.",
+  serviceType: ["Freelance SharePoint development", "Microsoft 365 consulting", "Power Platform development"],
   url: `${URL_BASE}/services/`,
   image: `${URL_BASE}/og.png`,
   founder: { "@id": `${URL_BASE}/#person` },
@@ -165,8 +167,8 @@ function pageMeta(rawPath) {
         image: `${URL_BASE}/og.png`, mainEntityOfPage: `${URL_BASE}${path}`, about: c.stack,
       }] };
   if (path === "/services/")
-    return { ...base, title: `SharePoint & Microsoft 365 consulting — ${SITE.name}`,
-      description: "SharePoint and Microsoft 365 consulting: $35/hour review calls, InfoPath and legacy SharePoint rescues, migrations, SPFx and Power Apps. Remote, worldwide.",
+    return { ...base, title: `Freelance SharePoint developer & consultant — ${SITE.name}`,
+      description: "Hire a freelance SharePoint developer and Microsoft 365 consultant: SPFx, Power Apps, migrations and InfoPath rescues. Remote, worldwide, from $35/hour.",
       schema: [SERVICE, crumbs([["/", "Home"], ["/services/", "Services"]])] };
   if (path === "/about/")
     return { ...base, ogType: "profile", title: `About — ${SITE.name}, Microsoft 365 consultant`,

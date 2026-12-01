@@ -224,8 +224,9 @@ function Services() {
   return (
     <Page title="Services">
       <section>
-        <h1>Services &amp; rates</h1>
-        <p className="lede">I work with companies directly and remotely, in any time zone. Start with a one-hour call if you're not sure what you need.</p>
+        <p className="eyebrow">Services &amp; rates</p>
+        <h1>Freelance SharePoint developer &amp; Microsoft 365 consultant</h1>
+        <p className="lede">I take on freelance SharePoint, SPFx and Power Platform work directly with companies, remotely and in any time zone. Start with a one-hour call if you're not sure what you need.</p>
       </section>
       <Offers />
       <section className="card">
