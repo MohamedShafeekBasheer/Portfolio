@@ -7,8 +7,8 @@
   "location": "GCC · Middle East",
   "timezone": "Etc/GMT-3",
   "current": "Sole owner of SharePoint, Microsoft 365 and Power Platform for a multi-company group",
-  "home_title": "Mohamed Shafeek — SharePoint Developer & Microsoft 365 Architect",
-  "home_description": "SharePoint Developer and Microsoft 365 Architect, available for freelance projects and roles: SPFx, Power Platform, Azure and M365 security. GCC-based, remote.",
+  "home_title": "Mohamed Shafeek — SharePoint, Power Platform & Automation Consultant",
+  "home_description": "SharePoint, Power Platform and Microsoft 365 consultant for digital transformation and business process automation. Freelance and remote, worldwide.",
   "headline": "I own Microsoft 365 platforms end to end — architecture, development, security and governance — for companies that need more than a working form.",
   "intro": [
     "SharePoint Developer and Microsoft 365 Architect. I'm the sole owner of SharePoint, Microsoft 365 and the Power Platform across a five-company industrial group in the GCC, where I delivered seven production systems across six business functions in twelve months. Before that: a Big Four global delivery centre and an IT services firm, delivering for clients in the US, UK, Canada and the GCC."
@@ -41,6 +41,10 @@
     ]
   ],
   "help_with": [
+    [
+      "Digitalisation & process automation",
+      "Paper forms, email chains and spreadsheets turned into automated approval workflows on SharePoint, Power Apps and Power Automate."
+    ],
     [
       "SharePoint governance & security",
       "Permission audits (PowerShell/CSOM), external sharing remediation, Conditional Access and DLP baselines."
@@ -159,6 +163,10 @@
   ],
   "skills": [
     [
+      "Automation",
+      "Power Automate, approval workflows, document automation, Azure Functions, Microsoft Graph, Copilot Studio"
+    ],
+    [
       "SharePoint & M365",
       "SharePoint Online, Teams, OneDrive, Exchange Online, Entra ID, Microsoft Graph"
     ],
@@ -195,9 +203,13 @@
     "Power Platform Developer / Power Apps Developer",
     "Power Platform Consultant",
     "SharePoint & Microsoft 365 Administrator",
-    "Modern Workplace / Collaboration Consultant"
+    "Modern Workplace / Collaboration Consultant",
+    "Digital Transformation Consultant",
+    "Business Process Automation Consultant",
+    "Workflow Automation / Power Automate Developer",
+    "Low-code & Automation Architect"
   ],
-  "target_locations": "The GCC and Middle East (UAE, Qatar, Bahrain, Kuwait, Oman and the wider region), Singapore and India (Chennai, Bengaluru, Hyderabad) — or remote.",
+  "target_locations": "The GCC and Middle East (UAE, Qatar, Bahrain, Kuwait, Oman and the wider region), Singapore and India (Chennai, Bengaluru, Hyderabad) — or remote, for clients worldwide.",
   "quick_facts": [
     [
       "Current role",
@@ -233,6 +245,10 @@
     ]
   ],
   "keyword_groups": [
+    [
+      "Digital transformation & automation",
+      "Digital transformation, digitalisation of paper and legacy processes, business process automation (BPA), workflow automation, approval automation, document automation, low-code development, process improvement, enterprise integration, AI-assisted automation with Copilot Studio"
+    ],
     [
       "SharePoint",
       "SharePoint Online, SharePoint Framework (SPFx), SharePoint on-premises, SharePoint administration, site architecture, intranet portals, permissions, PnPjs, CSOM, InfoPath migration, SharePoint Designer workflow migration"

@@ -72,7 +72,7 @@ const PERSON = {
     "@type": "Occupation",
     name: r,
     occupationLocation: [{ "@type": "Place", name: "GCC and Middle East" }, ...["United Arab Emirates", "Qatar", "Singapore", "India"].map((c) => ({ "@type": "Country", name: c }))],
-    skills: "SharePoint Online, SPFx, Power Apps, Power Automate, Microsoft 365, Azure Functions, Microsoft Entra ID, Conditional Access",
+    skills: "Digital transformation, business process automation, workflow automation, SharePoint Online, SPFx, Power Apps, Power Automate, Microsoft 365, Azure Functions, Microsoft Entra ID, Conditional Access",
   })),
   hasCredential: {
     "@type": "EducationalOccupationalCredential",
@@ -80,6 +80,7 @@ const PERSON = {
     credentialCategory: "certification",
   },
   knowsAbout: [
+    "Digital transformation", "Business process automation", "Workflow automation", "Low-code development", "Document management",
     "SharePoint Online", "Microsoft 365", "Power Apps", "Power Automate", "SharePoint Framework (SPFx)",
     "InfoPath modernisation", "Google Workspace to Microsoft 365 migration", "Microsoft Entra ID",
     "Conditional Access", "Data loss prevention", "Azure Functions", "Dynamics 365 Finance & Operations integration", "Microsoft Copilot",
@@ -90,8 +91,8 @@ const SERVICE = {
   "@type": "ProfessionalService",
   "@id": `${URL_BASE}/#service`,
   name: `${SITE.name} — freelance SharePoint & Microsoft 365 consulting`,
-  description: "Freelance SharePoint development and Microsoft 365 consulting: SPFx, Power Apps, Power Automate, migrations, InfoPath retirement and tenant security.",
-  serviceType: ["Freelance SharePoint development", "Microsoft 365 consulting", "Power Platform development"],
+  description: "Freelance SharePoint development, Microsoft 365 consulting and business process automation: SPFx, Power Apps, Power Automate, migrations, InfoPath retirement and tenant security.",
+  serviceType: ["Freelance SharePoint development", "Microsoft 365 consulting", "Power Platform development", "Business process automation", "Workflow automation", "Digital transformation consulting"],
   url: `${URL_BASE}/services/`,
   image: `${URL_BASE}/og.png`,
   founder: { "@id": `${URL_BASE}/#person` },
