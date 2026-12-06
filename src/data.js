@@ -186,7 +186,7 @@ function pageMeta(rawPath) {
     return { ...base, title: titled(topic.meta_title), description: topic.meta_description,
       schema: [crumbs([["/", "Home"], ["/services/", "Services"], [path, topic.name]]), {
         "@type": "Service", name: topic.title, serviceType: topic.name, alternateName: topic.also, description: topic.meta_description,
-        provider: { "@id": `${URL_BASE}/#person` }, areaServed: "Worldwide", url: `${URL_BASE}${path}`,
+        provider: { "@id": `${URL_BASE}/#person` }, areaServed: topic.area_served || "Worldwide", url: `${URL_BASE}${path}`,
       }, {
         "@type": "FAQPage",
         mainEntity: topic.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),

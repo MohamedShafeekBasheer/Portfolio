@@ -232,9 +232,14 @@ function Services() {
       {AREAS.length > 0 && (
         <section className="card">
           <h2>Specialist areas</h2>
-          <ul className="topicLinks">
-            {AREAS.map((t) => <li key={t.slug}><Link href={`/services/${t.slug}/`}>{t.name}</Link><span>{t.meta_description}</span></li>)}
-          </ul>
+          <TopicList items={AREAS.filter((t) => t.kind !== "location")} />
+        </section>
+      )}
+      {AREAS.some((t) => t.kind === "location") && (
+        <section className="card">
+          <h2>Where I work</h2>
+          <TopicList items={AREAS.filter((t) => t.kind === "location")} />
+          <p className="topicNote">Independent consultant or Microsoft partner? <Link href={GUIDE}>How to choose</Link>.</p>
         </section>
       )}
       <section className="card">
@@ -256,8 +261,19 @@ function Services() {
   );
 }
 
+const GUIDE = "/notes/freelance-sharepoint-consultant-or-microsoft-partner/";
+
+function TopicList({ items }) {
+  return (
+    <ul className="topicLinks">
+      {items.map((t) => <li key={t.slug}><Link href={`/services/${t.slug}/`}>{t.kind === "location" ? t.title : t.name}</Link><span>{t.meta_description}</span></li>)}
+    </ul>
+  );
+}
+
 function Topic({ t }) {
   const cases = t.cases.map((s) => WORK.find((w) => w.slug === s)).filter(Boolean);
+  const isLocation = t.kind === "location";
   return (
     <Page title={t.name} crumb={["/services/", "Services"]}
       primary={<Link className="button" href={`/contact/?topic=${encodeURIComponent(t.subject)}`}>{t.cta}</Link>}>
@@ -266,16 +282,29 @@ function Topic({ t }) {
         <h1>{t.title}</h1>
         <p className="lede">{t.lede}</p>
       </section>
+      {t.facts && (
+        <section className="card">
+          <h2>At a glance</h2>
+          <Defs items={t.facts} />
+        </section>
+      )}
       <section className="card">
         <h2>{t.signs_title}</h2>
         <ul className="outcomes signs">{t.signs.map((s) => <li key={s}>{s}</li>)}</ul>
       </section>
+      {isLocation ? (
+        <section className="card">
+          <h2>Services</h2>
+          <TopicList items={AREAS.filter((a) => a.kind !== "location")} />
+        </section>
+      ) : (
+        <section className="card">
+          <h2>{t.automate_title || "What I deliver"}</h2>
+          <Defs items={t.automate} />
+        </section>
+      )}
       <section className="card">
-        <h2>What I automate</h2>
-        <Defs items={t.automate} />
-      </section>
-      <section className="card">
-        <h2>How a project runs</h2>
+        <h2>{t.steps_title || "How a project runs"}</h2>
         <ol className="steps">{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
       </section>
       <section className="card">
@@ -301,7 +330,8 @@ function Topic({ t }) {
       <section className="card">
         <h2>Start with a call</h2>
         <div className="reportBody">
-          <p>Send a few lines about the process: what happens today, who's involved and what goes wrong. I'll reply with a time that works across our time zones, and after the call you get a short written plan and estimate.</p>
+          <p>Send a few lines about what you need: what happens today, who's involved and what goes wrong. I'll reply with a time that works across our time zones, and after the call you get a short written plan and estimate.</p>
+          <p>Not sure whether you need an independent consultant or a Microsoft partner? Read <Link href={GUIDE}>which one fits your project</Link>.</p>
         </div>
         <div className="introActions">
           <Link className="button" href={`/contact/?topic=${encodeURIComponent(t.subject)}`}>{t.cta}</Link>
