@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "business-process-automation",
+    "name": "Business process automation",
+    "meta_title": "Business process automation consultant",
+    "meta_description": "Business process automation on Microsoft 365: approvals, forms, documents and finance workflows built with Power Automate, Power Apps and SharePoint.",
+    "eyebrow": "Business process automation",
+    "title": "Business process automation consultant for Microsoft 365",
+    "lede": "I turn manual approvals, paper forms, email chains and spreadsheets into automated workflows on Power Automate, Power Apps and SharePoint, built on the Microsoft 365 licences most companies already pay for.",
+    "signs_title": "Signs a process is ready to automate",
+    "signs": [
+      "Requests arrive by email and someone forwards them by hand to the next approver.",
+      "A shared spreadsheet is the system of record, and rows get overwritten or lost.",
+      "People ask \"where is my request?\" because nobody can see its status.",
+      "The same data is typed into two systems, such as a form and the ERP.",
+      "A legacy form (InfoPath, SharePoint Designer) still runs a business process nobody wants to touch."
+    ],
+    "automate": [
+      ["Approval workflows", "Purchase requests, CAPEX, leave, expenses and document sign-off, with multi-level approvers, reminders, escalation and a full audit trail."],
+      ["Forms and data capture", "Paper and legacy forms rebuilt as Power Apps or SharePoint forms that validate input and work on a phone."],
+      ["Document workflows", "Contracts and documents generated from live data, routed for review and sent for e-signature, with the signed copy filed automatically."],
+      ["Finance and ERP integration", "Invoices and other records posted into Dynamics 365 Finance & Operations, with duplicate prevention, retries and alerts when something fails."],
+      ["Notifications and reporting", "Teams and email alerts for the people who need to act, and Power BI or SharePoint views for the people who need to see progress."],
+      ["AI-assisted steps", "Copilot Studio and Azure OpenAI used where they really help: summarising, classifying and drafting inside a controlled workflow."]
+    ],
+    "steps": [
+      "Map the process as it runs today: who does what, where it waits and where it goes wrong.",
+      "Agree what the automated version must do, including the failure cases: duplicates, missing approvers, timeouts.",
+      "Build it in a test environment on Power Automate, Power Apps and SharePoint (or Azure where it's needed).",
+      "Test it with the people who will use it, against written test cases.",
+      "Move it to production with documentation, an owner, and alerts for anything that fails."
+    ],
+    "safety_title": "Automation that's safe to rely on",
+    "safety": [
+      "The same request can never be processed twice, even if a flow re-runs.",
+      "Temporary failures are retried; permanent ones alert a person straight away.",
+      "Every decision is logged: who approved what, and when.",
+      "Credentials stay in Azure Key Vault or connection references, never inside a flow.",
+      "Flows run under a service account, so they keep working when someone leaves."
+    ],
+    "cases": ["contract-management-platform", "dynamics-365-invoice-integration", "finance-capex-approval-system", "internal-audit-observation-platform", "infopath-to-spfx-modernisation", "enterprise-risk-and-workflow-apps"],
+    "faq": [
+      ["Do we need extra licences?", "Often not. Many approval and document workflows run on the Power Automate and SharePoint capabilities included with Microsoft 365. Premium connectors, Dataverse and some integrations need additional Power Platform licences. I'll tell you exactly what's needed before any work starts."],
+      ["Which process should we automate first?", "One that's frequent, rule-based and painful: an approval that waits in inboxes, or data typed into two systems. A small, visible win builds support for the next one."],
+      ["What happens when a flow fails?", "It's designed for that from the start: safe retries for temporary problems, a Teams or email alert for anything that needs a person, and a log showing what happened."],
+      ["Can you work with our existing systems?", "Yes, within what they allow. I've connected Microsoft 365 to Dynamics 365 F&O, DocuSign, Azure SQL and on-premises data through standard connectors, REST APIs and Azure Functions."],
+      ["Do you work remotely?", "Yes. I work remotely with teams in any time zone, and hand over documentation so your team can run and change the automation afterwards."]
+    ],
+    "cta": "Tell me about the process",
+    "subject": "Project enquiry"
+  }
+]

@@ -1,8 +1,9 @@
 import SITE from "./content/site.json";
 import WORK from "./content/work.json";
 import POSTS from "./content/posts.json";
+import TOPICS from "./content/topics.json";
 
-export { SITE, WORK, POSTS };
+export { SITE, WORK, POSTS, TOPICS };
 
 /* The site can live at a domain root ("/") or under a sub-path such as
    "/Portfolio/" on GitHub Pages. BASE comes from Vite's `base` setting. */
@@ -25,6 +26,7 @@ export const NAV = [
 
 export const ROUTES = [
   "/", "/hire/", "/work/", "/services/", "/about/", "/contact/", "/thanks/",
+  ...TOPICS.map((t) => `/services/${t.slug}/`),
   ...WORK.map((w) => `/work/${w.slug}/`),
   "/notes/",
   ...POSTS.map((p) => `/notes/${p.slug}/`),
@@ -41,6 +43,11 @@ export function normalise(path) {
 export function findCase(path) {
   const m = /^\/work\/([^/]+)\/$/.exec(path);
   return m ? WORK.find((w) => w.slug === m[1]) || null : null;
+}
+
+export function findTopic(path) {
+  const m = /^\/services\/([^/]+)\/$/.exec(path);
+  return m ? TOPICS.find((t) => t.slug === m[1]) || null : null;
 }
 
 export function findPost(path) {
@@ -166,6 +173,16 @@ function pageMeta(rawPath) {
       schema: [crumbs([["/", "Home"], ["/work/", "Work"], [path, c.title]]), {
         "@type": "Article", headline: c.title, description: c.summary, author: { "@id": `${URL_BASE}/#person` },
         image: `${URL_BASE}/og.png`, mainEntityOfPage: `${URL_BASE}${path}`, about: c.stack,
+      }] };
+  const topic = findTopic(path);
+  if (topic)
+    return { ...base, title: titled(topic.meta_title), description: topic.meta_description,
+      schema: [crumbs([["/", "Home"], ["/services/", "Services"], [path, topic.name]]), {
+        "@type": "Service", name: topic.title, serviceType: topic.name, description: topic.meta_description,
+        provider: { "@id": `${URL_BASE}/#person` }, areaServed: "Worldwide", url: `${URL_BASE}${path}`,
+      }, {
+        "@type": "FAQPage",
+        mainEntity: topic.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
       }] };
   if (path === "/services/")
     return { ...base, title: `Freelance SharePoint developer & consultant — ${SITE.name}`,

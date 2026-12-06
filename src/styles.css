@@ -515,3 +515,13 @@ textarea.input { resize: vertical; min-height: 120px; }
 .noteBody .noteCard { margin: var(--ms-space-5) 0 0; max-width: 360px; }
 .noteBody .noteCard img { width: 100%; height: auto; border: 1px solid var(--ms-hairline-light); }
 .noteBody .noteCard figcaption { margin-top: var(--ms-space-2); font-size: var(--ms-size-small); color: var(--ms-text-on-light-muted); }
+
+/* service topic pages */
+.outcomes.signs li { font-weight: var(--ms-weight-regular); }
+.outcomes.signs li::before { content: 'SIGN'; color: var(--ms-text-on-light-muted); }
+.outcomes.safe li::before { content: 'SAFE'; }
+.topicLinks { margin: 0; padding: 0; list-style: none; }
+.topicLinks li { display: grid; gap: 2px; padding: var(--ms-space-2) 0; border-top: 1px solid var(--ms-hairline-light); }
+.topicLinks li:first-child { border-top: 0; }
+.topicLinks a { font-weight: var(--ms-weight-semibold); }
+.topicLinks span { font-size: 0.875rem; color: var(--ms-text-on-light-muted); }
