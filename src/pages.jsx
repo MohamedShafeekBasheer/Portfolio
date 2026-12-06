@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useRouter } from "./router.jsx";
-import { POSTS, SITE, WORK, findCase, findPost, withBase } from "./data.js";
+import { POSTS, SITE, TOPICS as AREAS, WORK, findCase, findPost, findTopic, withBase } from "./data.js";
 import { getCachedNote, loadNote } from "./notes.js";
 import { trackEvent } from "./analytics.js";
 import { Header, Portrait, StatusPill } from "./components.jsx";
@@ -229,6 +229,14 @@ function Services() {
         <p className="lede">I take on freelance SharePoint, SPFx and Power Platform work directly with companies, remotely and in any time zone. Start with a one-hour call if you're not sure what you need.</p>
       </section>
       <Offers />
+      {AREAS.length > 0 && (
+        <section className="card">
+          <h2>Specialist areas</h2>
+          <ul className="topicLinks">
+            {AREAS.map((t) => <li key={t.slug}><Link href={`/services/${t.slug}/`}>{t.name}</Link><span>{t.meta_description}</span></li>)}
+          </ul>
+        </section>
+      )}
       <section className="card">
         <h2>What I help with</h2>
         <Defs items={SITE.help_with} />
@@ -242,6 +250,62 @@ function Services() {
         <div className="reportBody">
           <p>Send a few lines about what's going on: what you run on Microsoft 365, what's failing or slow, and any deadline. I'll reply with a time that works across our time zones.</p>
           <p>On the call we go through it together. Afterwards you get a short written summary: what I'd fix first, roughly how long it takes, and whether you need me for it or can do it in-house.</p>
+        </div>
+      </section>
+    </Page>
+  );
+}
+
+function Topic({ t }) {
+  const cases = t.cases.map((s) => WORK.find((w) => w.slug === s)).filter(Boolean);
+  return (
+    <Page title={t.name} crumb={["/services/", "Services"]}
+      primary={<Link className="button" href={`/contact/?topic=${encodeURIComponent(t.subject)}`}>{t.cta}</Link>}>
+      <section>
+        <p className="eyebrow">{t.eyebrow}</p>
+        <h1>{t.title}</h1>
+        <p className="lede">{t.lede}</p>
+      </section>
+      <section className="card">
+        <h2>{t.signs_title}</h2>
+        <ul className="outcomes signs">{t.signs.map((s) => <li key={s}>{s}</li>)}</ul>
+      </section>
+      <section className="card">
+        <h2>What I automate</h2>
+        <Defs items={t.automate} />
+      </section>
+      <section className="card">
+        <h2>How a project runs</h2>
+        <ol className="steps">{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+      </section>
+      <section className="card">
+        <h2>{t.safety_title}</h2>
+        <ul className="outcomes safe">{t.safety.map((s) => <li key={s}>{s}</li>)}</ul>
+      </section>
+      {cases.length > 0 && (
+        <section>
+          <h2>Related case studies</h2>
+          <CaseTable items={cases} />
+        </section>
+      )}
+      <section className="card">
+        <h2>Common questions</h2>
+        <Defs items={t.faq} />
+      </section>
+      {t.also && (
+        <section className="card">
+          <h2>Also covers</h2>
+          <ul className="tagList">{t.also.map((a) => <li key={a}>{a}</li>)}</ul>
+        </section>
+      )}
+      <section className="card">
+        <h2>Start with a call</h2>
+        <div className="reportBody">
+          <p>Send a few lines about the process: what happens today, who's involved and what goes wrong. I'll reply with a time that works across our time zones, and after the call you get a short written plan and estimate.</p>
+        </div>
+        <div className="introActions">
+          <Link className="button" href={`/contact/?topic=${encodeURIComponent(t.subject)}`}>{t.cta}</Link>
+          <Link className="button buttonGhost" href="/work/">See all case studies</Link>
         </div>
       </section>
     </Page>
@@ -569,6 +633,8 @@ export function Route({ path }) {
   if (c) return <Case c={c} />;
   const post = findPost(path);
   if (post) return <Note meta={post} key={post.slug} />;
+  const topic = findTopic(path);
+  if (topic) return <Topic t={topic} />;
   switch (path) {
     case "/": return <Home />;
     case "/hire/": return <Hire />;

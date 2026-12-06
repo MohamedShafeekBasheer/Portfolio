@@ -1,8 +1,9 @@
 import SITE from "./content/site.json";
 import WORK from "./content/work.json";
 import POSTS from "./content/posts.json";
+import TOPICS from "./content/topics.json";
 
-export { SITE, WORK, POSTS };
+export { SITE, WORK, POSTS, TOPICS };
 
 /* The site can live at a domain root ("/") or under a sub-path such as
    "/Portfolio/" on GitHub Pages. BASE comes from Vite's `base` setting. */
@@ -25,6 +26,7 @@ export const NAV = [
 
 export const ROUTES = [
   "/", "/hire/", "/work/", "/services/", "/about/", "/contact/", "/thanks/",
+  ...TOPICS.map((t) => `/services/${t.slug}/`),
   ...WORK.map((w) => `/work/${w.slug}/`),
   "/notes/",
   ...POSTS.map((p) => `/notes/${p.slug}/`),
@@ -41,6 +43,11 @@ export function normalise(path) {
 export function findCase(path) {
   const m = /^\/work\/([^/]+)\/$/.exec(path);
   return m ? WORK.find((w) => w.slug === m[1]) || null : null;
+}
+
+export function findTopic(path) {
+  const m = /^\/services\/([^/]+)\/$/.exec(path);
+  return m ? TOPICS.find((t) => t.slug === m[1]) || null : null;
 }
 
 export function findPost(path) {
@@ -84,6 +91,8 @@ const PERSON = {
     "SharePoint Online", "Microsoft 365", "Power Apps", "Power Automate", "SharePoint Framework (SPFx)",
     "InfoPath modernisation", "Google Workspace to Microsoft 365 migration", "Microsoft Entra ID",
     "Conditional Access", "Data loss prevention", "Azure Functions", "Dynamics 365 Finance & Operations integration", "Microsoft Copilot",
+    "IT consulting", "Power Platform governance", "Dataverse", "Power BI", "Copilot Studio", "SharePoint intranets", "SharePoint migration",
+    "Microsoft 365 Copilot readiness", "Process improvement", "Systems integration",
   ],
 };
 
@@ -92,7 +101,12 @@ const SERVICE = {
   "@id": `${URL_BASE}/#service`,
   name: `${SITE.name} — freelance SharePoint & Microsoft 365 consulting`,
   description: "Freelance SharePoint development, Microsoft 365 consulting and business process automation: SPFx, Power Apps, Power Automate, migrations, InfoPath retirement and tenant security.",
-  serviceType: ["Freelance SharePoint development", "Microsoft 365 consulting", "Power Platform development", "Business process automation", "Workflow automation", "Digital transformation consulting"],
+  serviceType: ["Freelance SharePoint development", "Microsoft 365 consulting", "Power Platform development", "Business process automation", "Workflow automation", "Digital transformation consulting",
+    "SharePoint consulting", "Power Platform consulting", "IT consulting", "Microsoft 365 Copilot readiness", "SharePoint migration"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog", name: "Consulting services",
+    itemListElement: TOPICS.map((t) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: t.title, url: `${URL_BASE}/services/${t.slug}/` } })),
+  },
   url: `${URL_BASE}/services/`,
   image: `${URL_BASE}/og.png`,
   founder: { "@id": `${URL_BASE}/#person` },
@@ -166,6 +180,16 @@ function pageMeta(rawPath) {
       schema: [crumbs([["/", "Home"], ["/work/", "Work"], [path, c.title]]), {
         "@type": "Article", headline: c.title, description: c.summary, author: { "@id": `${URL_BASE}/#person` },
         image: `${URL_BASE}/og.png`, mainEntityOfPage: `${URL_BASE}${path}`, about: c.stack,
+      }] };
+  const topic = findTopic(path);
+  if (topic)
+    return { ...base, title: titled(topic.meta_title), description: topic.meta_description,
+      schema: [crumbs([["/", "Home"], ["/services/", "Services"], [path, topic.name]]), {
+        "@type": "Service", name: topic.title, serviceType: topic.name, alternateName: topic.also, description: topic.meta_description,
+        provider: { "@id": `${URL_BASE}/#person` }, areaServed: "Worldwide", url: `${URL_BASE}${path}`,
+      }, {
+        "@type": "FAQPage",
+        mainEntity: topic.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
       }] };
   if (path === "/services/")
     return { ...base, title: `Freelance SharePoint developer & consultant — ${SITE.name}`,
