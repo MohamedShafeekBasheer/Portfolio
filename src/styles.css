@@ -528,3 +528,17 @@ textarea.input { resize: vertical; min-height: 120px; }
 .tagList { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--ms-space-1); }
 .tagList li { font-size: 0.8125rem; padding: 4px 10px; border: 1px solid var(--ms-hairline-light); border-radius: 999px; }
 .topicNote { margin: var(--ms-space-2) 0 0; font-size: 0.875rem; }
+
+/* SharePoint apps page: screenshot beside the description, stacked on narrow screens. */
+.appPkgMeta { margin-top: var(--ms-space-2); }
+.appCard { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--ms-space-5); align-items: start; }
+.appShot { display: block; border-radius: var(--ms-radius-md); overflow: hidden; border: 1px solid var(--ms-hairline-light); background: #f4f7fe; }
+.appShot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 840; object-fit: cover; object-position: top left; }
+.appInfo h2 { margin-top: var(--ms-space-1); }
+.appInfo .highlights { margin: var(--ms-space-3) 0; }
+.appInfo .cardMeta { margin-bottom: var(--ms-space-2); }
+.appTeaser { display: flex; align-items: center; justify-content: space-between; gap: var(--ms-space-4); flex-wrap: wrap; }
+.appTeaser h2 { margin: var(--ms-space-1) 0; }
+@media (max-width: 900px) {
+  .appCard { grid-template-columns: 1fr; gap: var(--ms-space-3); }
+}

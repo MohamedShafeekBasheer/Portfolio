@@ -1,0 +1,55 @@
+{
+  "package": {
+    "name": "Business Apps for SharePoint",
+    "spfx": "SPFx 1.24.1",
+    "updated": "2026-12-06"
+  },
+  "apps": [
+    {
+      "slug": "invoice-management",
+      "name": "Invoice Management",
+      "summary": "Track vendor invoices from draft to paid, and see what's overdue before suppliers chase you.",
+      "features": [
+        "Draft → Submitted → Approved → Paid workflow, with Reject and Reopen",
+        "Dashboard: outstanding, overdue, awaiting approval and paid this month",
+        "Overdue invoices flagged with how many days late",
+        "Vendor balances: invoiced, outstanding and overdue per vendor"
+      ],
+      "list": "Invoices",
+      "image_alt": "Invoice Management dashboard with outstanding, overdue and paid totals, a monthly chart and a list of invoices that need attention"
+    },
+    {
+      "slug": "supply-chain-tracking",
+      "name": "Supply Chain Tracking",
+      "summary": "Follow every inbound shipment from order to delivery, and catch delays while you can still act.",
+      "features": [
+        "Ordered → Dispatched → In transit → Delivered, with a progress stepper",
+        "Dashboard: active, delayed, arriving this week and on-time delivery rate",
+        "Delivery date recorded automatically when a shipment arrives",
+        "Supplier performance: active, delayed and on-time rate per supplier"
+      ],
+      "list": "Shipments",
+      "image_alt": "Supply Chain Tracking dashboard with active and delayed shipments, deliveries per month and shipments by stage"
+    }
+  ],
+  "facts": [
+    [
+      "Works with",
+      "SharePoint Online (Microsoft 365). Also usable as a Teams tab."
+    ],
+    [
+      "Permissions",
+      "None. The apps ask for no API access and call no outside service."
+    ],
+    [
+      "Your data",
+      "Stays in SharePoint lists on your own site, under your existing permissions."
+    ]
+  ],
+  "steps": [
+    "Tell me which app you're interested in and what your process looks like today.",
+    "I walk you through it on demo data in a short online call.",
+    "If it fits, I install it in your tenant's App Catalog and set up the SharePoint list.",
+    "Need changes for how your team works? I adapt it as a small fixed-price project."
+  ]
+}

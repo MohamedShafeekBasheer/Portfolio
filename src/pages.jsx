@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useRouter } from "./router.jsx";
-import { POSTS, SITE, TOPICS as AREAS, WORK, findCase, findPost, findTopic, withBase } from "./data.js";
+import { APPS, POSTS, SITE, TOPICS as AREAS, WORK, findCase, findPost, findTopic, withBase } from "./data.js";
 import { getCachedNote, loadNote } from "./notes.js";
 import { trackEvent } from "./analytics.js";
 import { Header, Portrait, StatusPill } from "./components.jsx";
@@ -229,6 +229,14 @@ function Services() {
         <p className="lede">I take on freelance SharePoint, SPFx and Power Platform work directly with companies, remotely and in any time zone. Start with a one-hour call if you're not sure what you need.</p>
       </section>
       <Offers />
+      <section className="card appTeaser">
+        <div>
+          <p className="cardLabel">Ready-made apps</p>
+          <h2>SharePoint apps for invoices and shipments</h2>
+          <p className="cardMeta">Invoice and shipment tracking web parts I can install and adapt for your team.</p>
+        </div>
+        <Link className="button buttonGhost" href="/apps/">See the apps</Link>
+      </section>
       {AREAS.length > 0 && (
         <section className="card">
           <h2>Specialist areas</h2>
@@ -337,6 +345,57 @@ function Topic({ t }) {
           <Link className="button" href={`/contact/?topic=${encodeURIComponent(t.subject)}`}>{t.cta}</Link>
           <Link className="button buttonGhost" href="/work/">See all case studies</Link>
         </div>
+      </section>
+    </Page>
+  );
+}
+
+/* ---------------------------------------------------------------- free apps */
+
+const APPS_TOPIC = "SharePoint apps demo";
+const appsContact = `/contact/?topic=${encodeURIComponent(APPS_TOPIC)}`;
+
+function SharePointApps() {
+  const pkg = APPS.package;
+  return (
+    <Page title="Apps">
+      <section>
+        <p className="eyebrow">SharePoint apps · {pkg.spfx}</p>
+        <h1>SharePoint apps for invoice and shipment tracking</h1>
+        <p className="lede">Two ready-made SharePoint web parts that run on your own SharePoint lists. Ask for a demo and I'll show you how they work, then install and adapt them for your team.</p>
+        <div className="introActions">
+          <Link className="button buttonPrimary" href={appsContact}>Ask for a demo</Link>
+          <Link className="button buttonGhost" href="/services/">Services and rates</Link>
+        </div>
+      </section>
+
+      {APPS.apps.map((a, i) => (
+        <section className="card appCard" key={a.slug} aria-labelledby={`app-${a.slug}`}>
+          <a className="appShot" href={withBase(`/img/apps/${a.slug}.webp`)} target="_blank" rel="noopener">
+            <img src={withBase(`/img/apps/${a.slug}-640.webp`)}
+              srcSet={`${withBase(`/img/apps/${a.slug}-640.webp`)} 640w, ${withBase(`/img/apps/${a.slug}.webp`)} 1200w`}
+              sizes="(max-width: 900px) 100vw, 560px" width="1200" height="840" loading={i === 0 ? "eager" : "lazy"} alt={a.image_alt} />
+          </a>
+          <div className="appInfo">
+            <p className="cardLabel">App {i + 1} of {APPS.apps.length}</p>
+            <h2 id={`app-${a.slug}`}>{a.name}</h2>
+            <p>{a.summary}</p>
+            <ul className="highlights">{a.features.map((f) => <li key={f}>{f}</li>)}</ul>
+            <p className="cardMeta">Stores its data in a SharePoint list called “{a.list}”.</p>
+            <Link className="textLink" href={appsContact}>Ask about {a.name}</Link>
+          </div>
+        </section>
+      ))}
+
+      <section className="card">
+        <h2>How it works</h2>
+        <ol className="steps">{APPS.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+        <div className="introActions"><Link className="button buttonPrimary" href={appsContact}>Ask for a demo</Link></div>
+      </section>
+
+      <section className="card">
+        <h2>Good to know</h2>
+        <Defs items={APPS.facts} />
       </section>
     </Page>
   );
@@ -545,7 +604,7 @@ function Hire() {
 
 /* ---------------------------------------------------------------- contact */
 
-const TOPICS = ["Microsoft 365 review call", "Career guidance call", "Project enquiry", "Ongoing support enquiry", "Job or contract role", "Something else"];
+const TOPICS = ["Microsoft 365 review call", "Career guidance call", "Project enquiry", "Ongoing support enquiry", "Job or contract role", "SharePoint apps demo", "Something else"];
 const DRAFT_KEY = "contact-draft";
 function readDraft() { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch { return null; } }
 function writeDraft(v) { try { v ? localStorage.setItem(DRAFT_KEY, JSON.stringify(v)) : localStorage.removeItem(DRAFT_KEY); } catch { /* storage blocked */ } }
@@ -671,6 +730,7 @@ export function Route({ path }) {
     case "/notes/": return <Notes />;
     case "/work/": return <Work />;
     case "/services/": return <Services />;
+    case "/apps/": return <SharePointApps />;
     case "/about/": return <About />;
     case "/contact/": return <Contact />;
     case "/thanks/": return <Thanks />;

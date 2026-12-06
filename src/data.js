@@ -2,8 +2,9 @@ import SITE from "./content/site.json";
 import WORK from "./content/work.json";
 import POSTS from "./content/posts.json";
 import TOPICS from "./content/topics.json";
+import APPS from "./content/apps.json";
 
-export { SITE, WORK, POSTS, TOPICS };
+export { SITE, WORK, POSTS, TOPICS, APPS };
 
 /* The site can live at a domain root ("/") or under a sub-path such as
    "/Portfolio/" on GitHub Pages. BASE comes from Vite's `base` setting. */
@@ -25,7 +26,7 @@ export const NAV = [
 ];
 
 export const ROUTES = [
-  "/", "/hire/", "/work/", "/services/", "/about/", "/contact/", "/thanks/",
+  "/", "/hire/", "/work/", "/services/", "/apps/", "/about/", "/contact/", "/thanks/",
   ...TOPICS.map((t) => `/services/${t.slug}/`),
   ...WORK.map((w) => `/work/${w.slug}/`),
   "/notes/",
@@ -195,6 +196,18 @@ function pageMeta(rawPath) {
     return { ...base, title: `Freelance SharePoint developer & consultant — ${SITE.name}`,
       description: "Hire a freelance SharePoint developer and Microsoft 365 consultant: SPFx, Power Apps, migrations and InfoPath rescues. Remote, worldwide, from $35/hour.",
       schema: [SERVICE, crumbs([["/", "Home"], ["/services/", "Services"]])] };
+  if (path === "/apps/")
+    return { ...base, title: "SharePoint apps: invoice management & shipment tracking",
+      description: "SPFx web parts for SharePoint Online: invoice management and supply chain tracking. See them on demo data, then have them installed and adapted for your team.",
+      schema: [crumbs([["/", "Home"], ["/apps/", "SharePoint apps"]]), ...APPS.apps.map((a) => ({
+        "@type": "SoftwareApplication",
+        name: a.name,
+        description: a.summary,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "SharePoint Online",
+        image: `${URL_BASE}/img/apps/${a.slug}.webp`,
+        author: { "@id": `${URL_BASE}/#person` },
+      }))] };
   if (path === "/about/")
     return { ...base, ogType: "profile", title: `About — ${SITE.name}, Microsoft 365 consultant`,
       description: `${SITE.name}: Microsoft 365 and SharePoint architect for a multi-company group in the GCC, with Big Four experience. Open to roles across the Middle East and Asia.`,

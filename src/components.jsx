@@ -13,6 +13,7 @@ const PATHS = {
   hire: "M2.5 4h11v9h-11zM5.5 7a1.25 1.25 0 1 0 0-.01M4 11c.3-1 1-1.5 1.5-1.5S6.7 10 7 11M9 7h3M9 9.5h3",
   linkedin: "M3 6v7M3 3.2v.1M6.5 13V6M6.5 9c0-1.8 1-3 2.6-3S11.5 7.2 11.5 9v4",
   external: "M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5",
+  apps: "M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5",
 };
 export function Icon({ name, size = 16 }) {
   return (
@@ -74,6 +75,11 @@ export function Nav() {
           className={`navItem${isActive(path, "/notes/") ? " navItemActive" : ""}`}
           aria-current={isActive(path, "/notes/") ? "page" : undefined}>
           <Icon name="writing" /><span className="navText">Notes</span>
+        </Link>
+        <Link href="/apps/" title="SharePoint apps"
+          className={`navItem${isActive(path, "/apps/") ? " navItemActive" : ""}`}
+          aria-current={isActive(path, "/apps/") ? "page" : undefined}>
+          <Icon name="apps" /><span className="navText">SharePoint apps</span>
         </Link>
       </div>
 
