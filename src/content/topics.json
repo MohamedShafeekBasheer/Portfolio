@@ -103,7 +103,8 @@
       "Robotic process automation (RPA) alternative on Microsoft 365",
       "Intelligent automation with Copilot Studio",
       "Automation for SMEs and enterprises"
-    ]
+    ],
+    "automate_title": "What I automate"
   },
   {
     "slug": "power-platform-consultant",
@@ -209,7 +210,8 @@
       "Microsoft Power Platform freelancer",
       "Model-driven app developer",
       "Canvas app developer"
-    ]
+    ],
+    "automate_title": "What I build"
   },
   {
     "slug": "sharepoint-consultant",
@@ -315,7 +317,8 @@
       "InfoPath migration",
       "SharePoint Designer workflow migration",
       "Microsoft 365 intranet"
-    ]
+    ],
+    "automate_title": "What I deliver"
   },
   {
     "slug": "digital-transformation-consultant",
@@ -421,6 +424,650 @@
       "Paperless office consultant",
       "Change and adoption",
       "Remote Microsoft consultant"
+    ],
+    "automate_title": "What I deliver"
+  },
+  {
+    "slug": "sharepoint-consultant-uae",
+    "kind": "location",
+    "name": "UAE",
+    "area_served": [
+      "United Arab Emirates",
+      "Dubai",
+      "Abu Dhabi",
+      "Sharjah"
+    ],
+    "meta_title": "SharePoint & Power Platform consultant, UAE",
+    "meta_description": "SharePoint, Power Platform and Microsoft 365 consultant for companies in the UAE: automation, intranets, migrations and security. Dubai, Abu Dhabi, remote.",
+    "eyebrow": "Consulting · UAE",
+    "title": "SharePoint and Power Platform consultant for companies in the UAE",
+    "lede": "I work with companies in Dubai, Abu Dhabi and across the UAE on SharePoint, Power Apps, Power Automate and Microsoft 365: automating approvals, building intranets, moving content safely and locking down who can see what.",
+    "facts": [
+      [
+        "Time zone",
+        "UAE time is one hour ahead of me, so we share the whole working day."
+      ],
+      [
+        "Working week",
+        "Monday to Friday, as UAE government and many companies have worked since 2022; Sunday-to-Thursday teams are fine too."
+      ],
+      [
+        "Microsoft data centres",
+        "Microsoft runs cloud regions in Dubai and Abu Dhabi, and I can check which location your tenant's data is stored in."
+      ],
+      [
+        "Data protection",
+        "I configure Microsoft 365 controls to support the UAE personal data law (Federal Decree-Law 45 of 2021) and the DIFC or ADGM rules your legal team applies."
+      ],
+      [
+        "Languages",
+        "English delivery; Arabic SharePoint sites and right-to-left pages are supported."
+      ]
+    ],
+    "signs_title": "What UAE companies usually ask me for",
+    "signs": [
+      "Approval workflows for purchase requests, CAPEX and HR forms that still run on email.",
+      "A bilingual English and Arabic intranet on SharePoint Online.",
+      "Moving file shares or Google Drive into SharePoint and Teams before a licence renewal.",
+      "A permission and external sharing review before rolling out Microsoft 365 Copilot.",
+      "Power Apps for field teams, inspections and asset registers that work on a phone."
+    ],
+    "steps_title": "How remote delivery works",
+    "steps": [
+      "A video call at a time that suits both sides (UAE time is one hour ahead), to understand the problem and the people involved.",
+      "A short written plan with scope, licences needed, timeline and a fixed or day-rate estimate.",
+      "Access through a named guest or admin account that you control and can remove at any time.",
+      "Build and test in a separate environment, with progress shown in short regular demos.",
+      "Go-live, documentation and a handover session, then support for as long as you need it."
+    ],
+    "safety_title": "Local requirements I plan for",
+    "safety": [
+      "Data location: check the tenant's data location and agree what may be stored outside the UAE.",
+      "Personal data: sensitivity labels, retention and DLP set up for the data your legal team classifies as personal or confidential.",
+      "Free zones: DIFC and ADGM entities can have their own data protection rules; I follow what your compliance team specifies.",
+      "Arabic content: right-to-left page layouts, Arabic metadata and search tested before launch.",
+      "Access: guest and admin accounts reviewed and removed when the project ends."
+    ],
+    "cases": [
+      "contract-management-platform",
+      "finance-capex-approval-system",
+      "google-workspace-to-microsoft-365-migration",
+      "permission-audit-and-security-hardening",
+      "infopath-to-spfx-modernisation",
+      "genai-internal-assistant"
+    ],
+    "faq": [
+      [
+        "Are you based in the UAE?",
+        "I'm based in the GCC and work remotely with UAE companies, in UAE working hours. Short on-site workshops can be discussed for larger projects."
+      ],
+      [
+        "Can you build Arabic SharePoint sites?",
+        "Yes. SharePoint Online supports Arabic sites and right-to-left layouts, and I test navigation, search and metadata in both languages."
+      ],
+      [
+        "Can our Microsoft 365 data stay in the UAE?",
+        "Microsoft offers UAE data residency for core Microsoft 365 services. I can check where your tenant's data sits today and what your licence covers."
+      ],
+      [
+        "Do you work with free zone companies?",
+        "Yes. The Microsoft 365 work is the same; I follow whatever data protection rules your free zone and legal team apply."
+      ],
+      [
+        "Do you work with Microsoft partners in the UAE?",
+        "Yes, as a SharePoint or Power Platform specialist on a partner's project, or directly with your IT team."
+      ]
+    ],
+    "cta": "Book a first call",
+    "subject": "Project enquiry",
+    "also": [
+      "SharePoint consultant UAE",
+      "SharePoint consultant Dubai",
+      "SharePoint developer Abu Dhabi",
+      "Power Platform consultant UAE",
+      "Power Automate consultant Dubai",
+      "Power Apps developer UAE",
+      "Microsoft 365 consultant Dubai",
+      "Digital transformation consultant UAE",
+      "Business process automation UAE",
+      "SharePoint intranet Arabic",
+      "Microsoft 365 migration UAE",
+      "Copilot readiness UAE"
+    ]
+  },
+  {
+    "slug": "sharepoint-consultant-qatar",
+    "kind": "location",
+    "name": "Qatar",
+    "area_served": [
+      "Qatar",
+      "Doha"
+    ],
+    "meta_title": "SharePoint & Power Platform consultant, Qatar",
+    "meta_description": "SharePoint, Power Platform and Microsoft 365 consultant for companies in Qatar: process automation, intranets, migrations and tenant security. Doha and remote.",
+    "eyebrow": "Consulting · Qatar",
+    "title": "SharePoint and Power Platform consultant for companies in Qatar",
+    "lede": "I help companies in Doha and across Qatar replace paper and email processes with SharePoint, Power Apps and Power Automate, and keep Microsoft 365 secure and well organised as it grows.",
+    "facts": [
+      [
+        "Time zone",
+        "Qatar is on the same time as me, so meetings happen in normal working hours."
+      ],
+      [
+        "Working week",
+        "Sunday to Thursday, the usual Qatar working week."
+      ],
+      [
+        "Microsoft data centres",
+        "Microsoft runs a cloud region in Doha (Qatar Central), and I can check which location your tenant's data is stored in."
+      ],
+      [
+        "Data protection",
+        "I set up Microsoft 365 controls to support Qatar's personal data law (Law No. 13 of 2016) as your legal team interprets it."
+      ],
+      [
+        "Languages",
+        "English delivery; Arabic SharePoint sites and right-to-left pages are supported."
+      ]
+    ],
+    "signs_title": "What companies in Qatar usually ask me for",
+    "signs": [
+      "Digitalising paper approvals and forms for operations, procurement and HR.",
+      "Document management with version control and approval for controlled documents.",
+      "Retiring InfoPath forms or SharePoint Designer workflows that still run key processes.",
+      "Integrating SharePoint and Power Automate with ERP and finance systems.",
+      "A security review of external sharing, guest access and Conditional Access."
+    ],
+    "steps_title": "How remote delivery works",
+    "steps": [
+      "A video call at a time that suits both sides (Qatar is on the same time zone), to understand the problem and the people involved.",
+      "A short written plan with scope, licences needed, timeline and a fixed or day-rate estimate.",
+      "Access through a named guest or admin account that you control and can remove at any time.",
+      "Build and test in a separate environment, with progress shown in short regular demos.",
+      "Go-live, documentation and a handover session, then support for as long as you need it."
+    ],
+    "safety_title": "Local requirements I plan for",
+    "safety": [
+      "Data location: check the tenant's data location and what stays inside Qatar.",
+      "Personal data: sensitivity labels, retention and DLP for the data your legal team classifies as personal.",
+      "Controlled documents: versioning, approval and audit history for documents that regulators or auditors review.",
+      "Arabic content: right-to-left layouts and Arabic metadata tested before launch.",
+      "Access: every guest and admin account used for the project is listed and removed at the end."
+    ],
+    "cases": [
+      "internal-audit-observation-platform",
+      "infopath-to-spfx-modernisation",
+      "dynamics-365-invoice-integration",
+      "group-document-migration",
+      "sharepoint-external-sharing-breach",
+      "enterprise-risk-and-workflow-apps"
+    ],
+    "faq": [
+      [
+        "Are you based in Qatar?",
+        "I'm based in the GCC, on the same time zone as Qatar, and work remotely with Qatar companies. Short on-site workshops can be discussed for larger projects."
+      ],
+      [
+        "Can our Microsoft 365 data stay in Qatar?",
+        "Microsoft has a cloud region in Qatar and offers local data residency for core Microsoft 365 services. I can check where your tenant's data is today."
+      ],
+      [
+        "Do you work Sunday to Thursday?",
+        "Yes. Meetings and go-lives are planned around your working week."
+      ],
+      [
+        "Can you help with audits and controlled documents?",
+        "Yes. I've built an internal audit platform and document approval processes with full version and approval history."
+      ],
+      [
+        "Do you work with government-related entities?",
+        "I work with whatever access and security rules your organisation sets, including named accounts, approval for changes and no data leaving your tenant."
+      ]
+    ],
+    "cta": "Book a first call",
+    "subject": "Project enquiry",
+    "also": [
+      "SharePoint consultant Qatar",
+      "SharePoint consultant Doha",
+      "SharePoint developer Qatar",
+      "Power Platform consultant Qatar",
+      "Power Automate consultant Doha",
+      "Power Apps developer Qatar",
+      "Microsoft 365 consultant Qatar",
+      "Digital transformation consultant Qatar",
+      "Business process automation Qatar",
+      "Document management Qatar",
+      "InfoPath migration Qatar",
+      "Microsoft 365 security Qatar"
+    ]
+  },
+  {
+    "slug": "sharepoint-consultant-gcc",
+    "kind": "location",
+    "name": "GCC & Middle East",
+    "area_served": [
+      "Bahrain",
+      "Kuwait",
+      "Oman",
+      "Middle East"
+    ],
+    "meta_title": "SharePoint consultant for the GCC & Middle East",
+    "meta_description": "SharePoint, Power Platform and Microsoft 365 consultant for companies in Bahrain, Kuwait, Oman and the wider Middle East. Remote, in your working hours.",
+    "eyebrow": "Consulting · GCC & Middle East",
+    "title": "SharePoint and Power Platform consultant for the GCC and Middle East",
+    "lede": "I'm based in the GCC and work with companies in Bahrain, Kuwait, Oman and across the Middle East on SharePoint, Power Apps, Power Automate and Microsoft 365, in the same time zones and working weeks as you.",
+    "facts": [
+      [
+        "Time zone",
+        "Bahrain and Kuwait share my time zone; Oman is one hour ahead."
+      ],
+      [
+        "Working week",
+        "Sunday-to-Thursday and Monday-to-Friday teams are both fine."
+      ],
+      [
+        "Data protection",
+        "Bahrain, Kuwait and Oman each have their own personal data rules. I set up Microsoft 365 controls to match what your legal team requires."
+      ],
+      [
+        "Languages",
+        "English delivery; Arabic SharePoint sites and right-to-left pages are supported."
+      ],
+      [
+        "Engagement",
+        "Fixed-scope projects, ongoing support, or specialist work alongside your team or Microsoft partner."
+      ]
+    ],
+    "signs_title": "What companies in the region usually ask me for",
+    "signs": [
+      "Automating approvals across several companies in a group, each with its own approvers.",
+      "A group intranet that each company can manage on its own.",
+      "Moving from file servers or another tenant into SharePoint Online.",
+      "A clean-up of permissions and external sharing before Copilot.",
+      "Power BI reporting on processes that were in spreadsheets."
+    ],
+    "steps_title": "How remote delivery works",
+    "steps": [
+      "A video call at a time that suits both sides (most of the region shares my time zone), to understand the problem and the people involved.",
+      "A short written plan with scope, licences needed, timeline and a fixed or day-rate estimate.",
+      "Access through a named guest or admin account that you control and can remove at any time.",
+      "Build and test in a separate environment, with progress shown in short regular demos.",
+      "Go-live, documentation and a handover session, then support for as long as you need it."
+    ],
+    "safety_title": "Local requirements I plan for",
+    "safety": [
+      "Group structures: separate sites, permissions and approvers per company, with shared group-level reporting.",
+      "Data location: check where the tenant's data is stored and agree what that means for each country.",
+      "Personal data: sensitivity labels, retention and DLP set to your legal team's classification.",
+      "Arabic content: right-to-left layouts and Arabic metadata tested before launch.",
+      "Access: named project accounts, removed at handover."
+    ],
+    "cases": [
+      "finance-capex-approval-system",
+      "group-document-migration",
+      "contract-management-platform",
+      "permission-audit-and-security-hardening",
+      "dynamics-365-invoice-integration",
+      "sharepoint-on-prem-app-modernisation"
+    ],
+    "faq": [
+      [
+        "Where are you based?",
+        "In the GCC. I work remotely with companies across the region and keep to your working hours."
+      ],
+      [
+        "Do you work with multi-company groups?",
+        "Yes. Much of my recent work is for a group of several companies sharing one Microsoft 365 tenant, with separate sites, approvers and permissions for each."
+      ],
+      [
+        "Can you build Arabic sites?",
+        "Yes. SharePoint Online supports Arabic and right-to-left layouts, and I test both languages before launch."
+      ],
+      [
+        "Which countries do you cover?",
+        "Bahrain, Kuwait, Oman, the UAE and Qatar, and other Middle East countries where remote work is possible."
+      ],
+      [
+        "How do we start?",
+        "A first call about the problem, then a written plan with scope, licences and an estimate."
+      ]
+    ],
+    "cta": "Book a first call",
+    "subject": "Project enquiry",
+    "also": [
+      "SharePoint consultant GCC",
+      "SharePoint consultant Middle East",
+      "SharePoint consultant Bahrain",
+      "SharePoint consultant Kuwait",
+      "SharePoint consultant Oman",
+      "Power Platform consultant Middle East",
+      "Power Automate consultant GCC",
+      "Microsoft 365 consultant Middle East",
+      "Digital transformation consultant GCC",
+      "Business process automation Middle East",
+      "Arabic SharePoint intranet",
+      "Microsoft 365 migration GCC"
+    ]
+  },
+  {
+    "slug": "sharepoint-consultant-singapore",
+    "kind": "location",
+    "name": "Singapore",
+    "area_served": [
+      "Singapore",
+      "Southeast Asia"
+    ],
+    "meta_title": "SharePoint & Power Platform consultant, Singapore",
+    "meta_description": "Remote SharePoint, Power Platform and Microsoft 365 consultant for companies in Singapore and Southeast Asia: automation, intranets, migrations, security.",
+    "eyebrow": "Consulting · Singapore",
+    "title": "SharePoint and Power Platform consultant for companies in Singapore",
+    "lede": "I work remotely with Singapore and Southeast Asia teams on SharePoint, Power Apps, Power Automate and Microsoft 365, using the afternoon overlap for calls and delivering work overnight your time.",
+    "facts": [
+      [
+        "Time zone",
+        "Singapore is five hours ahead of me: my mornings are your afternoons, which is when we meet."
+      ],
+      [
+        "Working week",
+        "Monday to Friday."
+      ],
+      [
+        "Microsoft data centres",
+        "Microsoft's Southeast Asia cloud region is in Singapore; I can check where your tenant's data sits."
+      ],
+      [
+        "Data protection",
+        "I set up Microsoft 365 controls to support the PDPA as your data protection officer applies it."
+      ],
+      [
+        "Delivery",
+        "Work progresses while your team is offline, with a written update ready when your day starts."
+      ]
+    ],
+    "signs_title": "What Singapore companies usually ask me for",
+    "signs": [
+      "Power Apps and Power Automate to replace spreadsheets and email approvals.",
+      "SharePoint document management with metadata, retention and approval.",
+      "SPFx web parts and extensions for an existing intranet.",
+      "Fixing or taking over flows and apps built by someone who has left.",
+      "Copilot readiness: permissions, sharing and labels reviewed before rollout."
+    ],
+    "steps_title": "How remote delivery works",
+    "steps": [
+      "A video call at a time that suits both sides (your afternoon is my morning), to understand the problem and the people involved.",
+      "A short written plan with scope, licences needed, timeline and a fixed or day-rate estimate.",
+      "Access through a named guest or admin account that you control and can remove at any time.",
+      "Build and test in a separate environment, with progress shown in short regular demos.",
+      "Go-live, documentation and a handover session, then support for as long as you need it."
+    ],
+    "safety_title": "Local requirements I plan for",
+    "safety": [
+      "Personal data: sensitivity labels, retention and DLP aligned to the PDPA as your DPO applies it.",
+      "Data location: check the tenant's data location and any rules from your regulator or customers.",
+      "Change control: changes go through your test environment and approval process.",
+      "Ownership: every app and flow has a named owner on your side.",
+      "Access: named project accounts, removed at handover."
+    ],
+    "cases": [
+      "contract-management-platform",
+      "enterprise-risk-and-workflow-apps",
+      "client-application-suite",
+      "intranet-world-clock-and-weather-web-parts",
+      "genai-internal-assistant",
+      "finance-capex-approval-system"
+    ],
+    "faq": [
+      [
+        "How do we work across the time difference?",
+        "Calls happen in your afternoon. Work continues after your day ends, with a written update waiting the next morning."
+      ],
+      [
+        "Do you work with Microsoft partners in Singapore?",
+        "Yes, as a SharePoint or Power Platform specialist on a partner's project, or directly with your IT team."
+      ],
+      [
+        "Can you support us after launch?",
+        "Yes, through a monthly support arrangement or on demand."
+      ],
+      [
+        "Do you have Singapore experience?",
+        "I've delivered remotely for clients across several countries and time zones, and I plan Singapore work around your hours."
+      ],
+      [
+        "How do we start?",
+        "A first call in your afternoon, then a written plan with scope, licences and an estimate."
+      ]
+    ],
+    "cta": "Book a first call",
+    "subject": "Project enquiry",
+    "also": [
+      "SharePoint consultant Singapore",
+      "SharePoint developer Singapore",
+      "Power Platform consultant Singapore",
+      "Power Automate consultant Singapore",
+      "Power Apps developer Singapore",
+      "Microsoft 365 consultant Singapore",
+      "Digital transformation consultant Singapore",
+      "Business process automation Singapore",
+      "SPFx developer Southeast Asia",
+      "Remote SharePoint consultant Asia"
+    ]
+  },
+  {
+    "slug": "sharepoint-consultant-india",
+    "kind": "location",
+    "name": "India",
+    "area_served": [
+      "India",
+      "Bengaluru",
+      "Chennai",
+      "Hyderabad",
+      "Mumbai"
+    ],
+    "meta_title": "SharePoint & Power Platform consultant, India",
+    "meta_description": "SharePoint, Power Platform and Microsoft 365 consultant for companies and IT firms in India: SPFx, Power Apps, Power Automate, migrations and governance.",
+    "eyebrow": "Consulting · India",
+    "title": "SharePoint and Power Platform consultant for companies in India",
+    "lede": "I work with companies and IT services firms in India on SharePoint, SPFx, Power Apps, Power Automate and Microsoft 365, either delivering projects directly or joining your team as a specialist for a client engagement.",
+    "facts": [
+      [
+        "Time zone",
+        "India is two and a half hours ahead of me, so we share most of the working day."
+      ],
+      [
+        "Working week",
+        "Monday to Friday."
+      ],
+      [
+        "Microsoft data centres",
+        "Microsoft runs cloud regions in Pune, Chennai and Mumbai, and offers India data residency for core Microsoft 365 services."
+      ],
+      [
+        "Data protection",
+        "I set up Microsoft 365 controls to support the Digital Personal Data Protection Act 2023 as your legal team applies it."
+      ],
+      [
+        "Engagement",
+        "Direct projects, or specialist support for IT firms delivering SharePoint and Power Platform work for overseas clients."
+      ]
+    ],
+    "signs_title": "What companies in India usually ask me for",
+    "signs": [
+      "A senior SharePoint or SPFx specialist to support a team on a client project.",
+      "Reviewing a Power Platform solution before it goes to a client.",
+      "Migrations from SharePoint on-premises, file shares or another tenant.",
+      "Power Apps and Power Automate solutions for internal processes.",
+      "Governance: environments, DLP and permissions set up properly from the start."
+    ],
+    "steps_title": "How remote delivery works",
+    "steps": [
+      "A video call at a time that suits both sides (India is two and a half hours ahead), to understand the problem and the people involved.",
+      "A short written plan with scope, licences needed, timeline and a fixed or day-rate estimate.",
+      "Access through a named guest or admin account that you control and can remove at any time.",
+      "Build and test in a separate environment, with progress shown in short regular demos.",
+      "Go-live, documentation and a handover session, then support for as long as you need it."
+    ],
+    "safety_title": "Local requirements I plan for",
+    "safety": [
+      "Personal data: sensitivity labels, retention and DLP aligned to the DPDP Act as your legal team applies it.",
+      "Client tenants: I work under the access and rules your client sets, with named accounts.",
+      "Code quality: SPFx code reviewed, versioned and built to Microsoft's supported patterns.",
+      "Documentation: written so your team can support the solution after I leave.",
+      "Access: project accounts removed at handover."
+    ],
+    "cases": [
+      "client-application-suite",
+      "tenant-to-tenant-migration-platform",
+      "sharepoint-on-prem-app-modernisation",
+      "contract-management-platform",
+      "enterprise-risk-and-workflow-apps",
+      "google-workspace-to-microsoft-365-migration"
+    ],
+    "faq": [
+      [
+        "Can you join our team for a client project?",
+        "Yes. I can work as a SharePoint, SPFx or Power Platform specialist inside your team, under your client's rules."
+      ],
+      [
+        "Do you know Indian IT delivery?",
+        "Yes. I started my career at an IT services firm delivering SharePoint and Power Platform applications for clients in the US, UK and Canada."
+      ],
+      [
+        "Can our Microsoft 365 data stay in India?",
+        "Microsoft offers India data residency for core Microsoft 365 services. I can check where your tenant's data sits today."
+      ],
+      [
+        "Do you review other people's code?",
+        "Yes. SPFx code reviews and Power Platform solution reviews are a common short engagement."
+      ],
+      [
+        "How do we start?",
+        "A first call, then a written plan with scope and an estimate."
+      ]
+    ],
+    "cta": "Book a first call",
+    "subject": "Project enquiry",
+    "also": [
+      "SharePoint consultant India",
+      "SharePoint developer India",
+      "SPFx developer India",
+      "Power Platform consultant India",
+      "Power Automate consultant India",
+      "Power Apps developer India",
+      "Microsoft 365 consultant India",
+      "SharePoint consultant Bangalore",
+      "SharePoint consultant Chennai",
+      "SharePoint migration India",
+      "Freelance SharePoint developer India"
+    ]
+  },
+  {
+    "slug": "remote-sharepoint-consultant",
+    "kind": "location",
+    "name": "Remote: UK, Europe & North America",
+    "area_served": [
+      "United Kingdom",
+      "Europe",
+      "United States",
+      "Canada",
+      "Worldwide"
+    ],
+    "meta_title": "Remote SharePoint & Power Platform consultant",
+    "meta_description": "Remote SharePoint, Power Platform and Microsoft 365 consultant for companies in the UK, Europe, the US and Canada. Overlapping hours and written handovers.",
+    "eyebrow": "Consulting · Remote: UK, Europe & North America",
+    "title": "Remote SharePoint and Power Platform consultant for the UK, Europe and North America",
+    "lede": "I work remotely with companies in the UK, Europe, the US and Canada on SharePoint, Power Apps, Power Automate and Microsoft 365, with meetings in overlapping hours and clear written updates in between.",
+    "facts": [
+      [
+        "UK and Europe",
+        "UK time is three hours behind me and central Europe two, so we share most of the working day."
+      ],
+      [
+        "US and Canada",
+        "Eastern time is eight hours behind: calls happen in your morning, and work is done by the time your day starts."
+      ],
+      [
+        "Data protection",
+        "I set up Microsoft 365 controls to support GDPR, UK GDPR or your own policies, as your DPO or legal team applies them."
+      ],
+      [
+        "Experience",
+        "I've delivered SharePoint and Power Platform applications for clients in the US, UK and Canada."
+      ],
+      [
+        "Engagement",
+        "Fixed-scope projects, monthly support, or specialist work alongside your team or Microsoft partner."
+      ]
+    ],
+    "signs_title": "What remote clients usually ask me for",
+    "signs": [
+      "A specialist for one hard SharePoint or Power Platform problem, without hiring full time.",
+      "SPFx web parts, extensions and applications for an existing intranet.",
+      "Taking over and stabilising flows and apps after the person who built them left.",
+      "Retiring InfoPath and SharePoint Designer workflows.",
+      "Microsoft 365 permission audits and Copilot readiness."
+    ],
+    "steps_title": "How remote delivery works",
+    "steps": [
+      "A video call at a time that suits both sides (overlapping hours), to understand the problem and the people involved.",
+      "A short written plan with scope, licences needed, timeline and a fixed or day-rate estimate.",
+      "Access through a named guest or admin account that you control and can remove at any time.",
+      "Build and test in a separate environment, with progress shown in short regular demos.",
+      "Go-live, documentation and a handover session, then support for as long as you need it."
+    ],
+    "safety_title": "Local requirements I plan for",
+    "safety": [
+      "Personal data: sensitivity labels, retention and DLP aligned to GDPR or your own policies.",
+      "Data location: nothing is copied out of your tenant; work happens inside it with your approval.",
+      "Change control: changes go through your test environment and approval process.",
+      "Communication: a written update after every working day.",
+      "Access: named accounts, removed at handover."
+    ],
+    "cases": [
+      "client-application-suite",
+      "contract-management-platform",
+      "infopath-to-spfx-modernisation",
+      "permission-audit-and-security-hardening",
+      "tenant-to-tenant-migration-platform",
+      "dynamics-365-invoice-integration"
+    ],
+    "faq": [
+      [
+        "How do you handle the time difference?",
+        "Calls in overlapping hours, written updates in between. For the US, the work is often done overnight your time."
+      ],
+      [
+        "Have you worked with clients in these countries?",
+        "Yes. I've delivered SharePoint and Power Platform applications for clients in the US, UK and Canada."
+      ],
+      [
+        "Do you work with Microsoft partners and agencies?",
+        "Yes, as a specialist on their projects, under their client's rules."
+      ],
+      [
+        "Do you do short engagements?",
+        "Yes: a one-hour review call, a fixed-price health check, or a few days on one problem."
+      ],
+      [
+        "How do we start?",
+        "A first call in overlapping hours, then a written plan with scope and an estimate."
+      ]
+    ],
+    "cta": "Book a first call",
+    "subject": "Project enquiry",
+    "also": [
+      "Remote SharePoint consultant",
+      "Remote SharePoint developer",
+      "Freelance SharePoint consultant",
+      "Freelance Power Platform consultant",
+      "SharePoint consultant UK",
+      "SharePoint consultant London",
+      "SharePoint consultant Europe",
+      "SharePoint consultant USA",
+      "SharePoint consultant Canada",
+      "Remote Power Automate developer",
+      "Remote Microsoft 365 consultant",
+      "Contract SPFx developer"
     ]
   }
 ]
