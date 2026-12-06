@@ -525,3 +525,5 @@ textarea.input { resize: vertical; min-height: 120px; }
 .topicLinks li:first-child { border-top: 0; }
 .topicLinks a { font-weight: var(--ms-weight-semibold); }
 .topicLinks span { font-size: 0.875rem; color: var(--ms-text-on-light-muted); }
+.tagList { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--ms-space-1); }
+.tagList li { font-size: 0.8125rem; padding: 4px 10px; border: 1px solid var(--ms-hairline-light); border-radius: 999px; }

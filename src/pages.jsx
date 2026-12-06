@@ -292,6 +292,12 @@ function Topic({ t }) {
         <h2>Common questions</h2>
         <Defs items={t.faq} />
       </section>
+      {t.also && (
+        <section className="card">
+          <h2>Also covers</h2>
+          <ul className="tagList">{t.also.map((a) => <li key={a}>{a}</li>)}</ul>
+        </section>
+      )}
       <section className="card">
         <h2>Start with a call</h2>
         <div className="reportBody">

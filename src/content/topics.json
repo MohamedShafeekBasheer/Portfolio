@@ -16,12 +16,30 @@
       "A legacy form (InfoPath, SharePoint Designer) still runs a business process nobody wants to touch."
     ],
     "automate": [
-      ["Approval workflows", "Purchase requests, CAPEX, leave, expenses and document sign-off, with multi-level approvers, reminders, escalation and a full audit trail."],
-      ["Forms and data capture", "Paper and legacy forms rebuilt as Power Apps or SharePoint forms that validate input and work on a phone."],
-      ["Document workflows", "Contracts and documents generated from live data, routed for review and sent for e-signature, with the signed copy filed automatically."],
-      ["Finance and ERP integration", "Invoices and other records posted into Dynamics 365 Finance & Operations, with duplicate prevention, retries and alerts when something fails."],
-      ["Notifications and reporting", "Teams and email alerts for the people who need to act, and Power BI or SharePoint views for the people who need to see progress."],
-      ["AI-assisted steps", "Copilot Studio and Azure OpenAI used where they really help: summarising, classifying and drafting inside a controlled workflow."]
+      [
+        "Approval workflows",
+        "Purchase requests, CAPEX, leave, expenses and document sign-off, with multi-level approvers, reminders, escalation and a full audit trail."
+      ],
+      [
+        "Forms and data capture",
+        "Paper and legacy forms rebuilt as Power Apps or SharePoint forms that validate input and work on a phone."
+      ],
+      [
+        "Document workflows",
+        "Contracts and documents generated from live data, routed for review and sent for e-signature, with the signed copy filed automatically."
+      ],
+      [
+        "Finance and ERP integration",
+        "Invoices and other records posted into Dynamics 365 Finance & Operations, with duplicate prevention, retries and alerts when something fails."
+      ],
+      [
+        "Notifications and reporting",
+        "Teams and email alerts for the people who need to act, and Power BI or SharePoint views for the people who need to see progress."
+      ],
+      [
+        "AI-assisted steps",
+        "Copilot Studio and Azure OpenAI used where they really help: summarising, classifying and drafting inside a controlled workflow."
+      ]
     ],
     "steps": [
       "Map the process as it runs today: who does what, where it waits and where it goes wrong.",
@@ -38,15 +56,371 @@
       "Credentials stay in Azure Key Vault or connection references, never inside a flow.",
       "Flows run under a service account, so they keep working when someone leaves."
     ],
-    "cases": ["contract-management-platform", "dynamics-365-invoice-integration", "finance-capex-approval-system", "internal-audit-observation-platform", "infopath-to-spfx-modernisation", "enterprise-risk-and-workflow-apps"],
+    "cases": [
+      "contract-management-platform",
+      "dynamics-365-invoice-integration",
+      "finance-capex-approval-system",
+      "internal-audit-observation-platform",
+      "infopath-to-spfx-modernisation",
+      "enterprise-risk-and-workflow-apps"
+    ],
     "faq": [
-      ["Do we need extra licences?", "Often not. Many approval and document workflows run on the Power Automate and SharePoint capabilities included with Microsoft 365. Premium connectors, Dataverse and some integrations need additional Power Platform licences. I'll tell you exactly what's needed before any work starts."],
-      ["Which process should we automate first?", "One that's frequent, rule-based and painful: an approval that waits in inboxes, or data typed into two systems. A small, visible win builds support for the next one."],
-      ["What happens when a flow fails?", "It's designed for that from the start: safe retries for temporary problems, a Teams or email alert for anything that needs a person, and a log showing what happened."],
-      ["Can you work with our existing systems?", "Yes, within what they allow. I've connected Microsoft 365 to Dynamics 365 F&O, DocuSign, Azure SQL and on-premises data through standard connectors, REST APIs and Azure Functions."],
-      ["Do you work remotely?", "Yes. I work remotely with teams in any time zone, and hand over documentation so your team can run and change the automation afterwards."]
+      [
+        "Do we need extra licences?",
+        "Often not. Many approval and document workflows run on the Power Automate and SharePoint capabilities included with Microsoft 365. Premium connectors, Dataverse and some integrations need additional Power Platform licences. I'll tell you exactly what's needed before any work starts."
+      ],
+      [
+        "Which process should we automate first?",
+        "One that's frequent, rule-based and painful: an approval that waits in inboxes, or data typed into two systems. A small, visible win builds support for the next one."
+      ],
+      [
+        "What happens when a flow fails?",
+        "It's designed for that from the start: safe retries for temporary problems, a Teams or email alert for anything that needs a person, and a log showing what happened."
+      ],
+      [
+        "Can you work with our existing systems?",
+        "Yes, within what they allow. I've connected Microsoft 365 to Dynamics 365 F&O, DocuSign, Azure SQL and on-premises data through standard connectors, REST APIs and Azure Functions."
+      ],
+      [
+        "Do you work remotely?",
+        "Yes. I work remotely with teams in any time zone, and hand over documentation so your team can run and change the automation afterwards."
+      ]
     ],
     "cta": "Tell me about the process",
-    "subject": "Project enquiry"
+    "subject": "Project enquiry",
+    "also": [
+      "Business process automation consultant",
+      "Workflow automation consultant",
+      "Process automation specialist",
+      "Approval workflow automation",
+      "Document automation",
+      "Finance process automation",
+      "Invoice automation",
+      "ERP integration consultant",
+      "Low-code automation developer",
+      "Power Automate consultant",
+      "Paperless office and digitalisation",
+      "Robotic process automation (RPA) alternative on Microsoft 365",
+      "Intelligent automation with Copilot Studio",
+      "Automation for SMEs and enterprises"
+    ]
+  },
+  {
+    "slug": "power-platform-consultant",
+    "name": "Power Automate & Power Apps",
+    "meta_title": "Power Apps & Power Automate consultant",
+    "meta_description": "Power Platform consultant and developer: Power Apps, Power Automate, Dataverse, Power BI and Copilot Studio, with governance built in. Remote, worldwide.",
+    "eyebrow": "Power Platform consulting",
+    "title": "Power Platform consultant: Power Automate, Power Apps and Copilot Studio",
+    "lede": "I design and build Power Apps, Power Automate flows and Copilot Studio agents that business teams can rely on, with environments, security and governance set up so the platform stays under control as it grows.",
+    "signs_title": "When a Power Platform consultant helps",
+    "signs": [
+      "You have a backlog of small business apps and nobody to build them.",
+      "Flows built by different people fail silently and nobody knows who owns them.",
+      "A Power App works for ten users but is slow or fragile for hundreds.",
+      "You need Power Platform connected to Dynamics 365, SQL or an external API.",
+      "IT wants low-code adoption, but with environments, DLP and licensing under control."
+    ],
+    "automate": [
+      [
+        "Power Apps",
+        "Canvas and model-driven apps on SharePoint or Dataverse: request portals, inspections, asset registers, onboarding and approvals, built to work on a phone."
+      ],
+      [
+        "Power Automate",
+        "Cloud flows for approvals, notifications, document handling and integration, with error handling, retries and run history you can audit."
+      ],
+      [
+        "Dataverse and data design",
+        "Tables, relationships, security roles and business rules designed for the data you'll have in three years, not just today."
+      ],
+      [
+        "Power BI",
+        "Dashboards on the data your apps and flows produce, so managers see status and bottlenecks without asking."
+      ],
+      [
+        "Copilot Studio",
+        "Agents that answer questions from your SharePoint content or start a flow, with clear limits on what they can see and do."
+      ],
+      [
+        "Governance and CoE",
+        "Environment strategy, DLP policies, solution-based ALM, naming and ownership rules, and the CoE Starter Kit where it fits."
+      ]
+    ],
+    "steps": [
+      "Review what exists today: apps, flows, environments, licences and who owns what.",
+      "Agree the solution design, the data model and the licences it needs, before building.",
+      "Build in a development environment inside a managed solution.",
+      "Test with real users and move to production through test, with connection references and environment variables.",
+      "Hand over documentation and train the people who will own it."
+    ],
+    "safety_title": "Built to be maintained, not just to demo",
+    "safety": [
+      "Everything ships inside a solution, so it can move between environments.",
+      "Flows run under service accounts with connection references, not personal logins.",
+      "DLP policies stop business data flowing to connectors it shouldn't.",
+      "Every app and flow has a named owner and documentation.",
+      "Delegation limits and performance are tested with realistic data volumes."
+    ],
+    "cases": [
+      "enterprise-risk-and-workflow-apps",
+      "dynamics-365-invoice-integration",
+      "finance-capex-approval-system",
+      "client-application-suite",
+      "genai-internal-assistant",
+      "internal-audit-observation-platform"
+    ],
+    "faq": [
+      [
+        "Power Apps on SharePoint or Dataverse?",
+        "SharePoint lists suit simple apps and come with Microsoft 365 licences. Dataverse suits relational data, larger volumes and stricter security, and needs premium licences. I'll recommend one based on your data and budget."
+      ],
+      [
+        "Can you fix flows someone else built?",
+        "Yes. I start with a review of the existing apps and flows, then fix the ones that matter most: error handling, ownership, performance and connections."
+      ],
+      [
+        "Do you set up governance?",
+        "Yes: environments, DLP policies, solution-based deployment, the CoE Starter Kit and simple rules for who can build what."
+      ],
+      [
+        "Which certifications do you hold?",
+        "Microsoft Certified: Power Platform Fundamentals (PL-900), with PL-400 (Power Platform Developer) and PL-600 (Solution Architect) in progress."
+      ],
+      [
+        "Can you work alongside our team or partner?",
+        "Yes. I can lead the build, review your team's work, or join a Microsoft partner's project as a specialist."
+      ]
+    ],
+    "cta": "Tell me what you need built",
+    "subject": "Project enquiry",
+    "also": [
+      "Power Platform consultant",
+      "Power Platform developer",
+      "Power Apps developer",
+      "Power Automate developer",
+      "Power Automate expert",
+      "Dataverse developer",
+      "Power BI consultant",
+      "Copilot Studio developer",
+      "Low-code consultant",
+      "Power Platform architect",
+      "Power Platform governance and CoE",
+      "Microsoft Power Platform freelancer",
+      "Model-driven app developer",
+      "Canvas app developer"
+    ]
+  },
+  {
+    "slug": "sharepoint-consultant",
+    "name": "SharePoint consulting",
+    "meta_title": "SharePoint consultant & SPFx developer",
+    "meta_description": "SharePoint consultant and SPFx developer: intranets, document management, migrations, permissions and custom web parts on SharePoint Online. Remote, worldwide.",
+    "eyebrow": "SharePoint consulting",
+    "title": "SharePoint consultant and SharePoint Framework (SPFx) developer",
+    "lede": "I plan, build and fix SharePoint Online: intranets people actually use, document management that keeps files findable and secure, migrations with nothing lost, and SPFx web parts and apps where out-of-the-box isn't enough.",
+    "signs_title": "When a SharePoint consultant helps",
+    "signs": [
+      "Nobody can find the latest version of a document.",
+      "Permissions were given one person at a time and nobody knows who can see what.",
+      "The intranet is out of date, so people stopped using it.",
+      "You're moving from file shares, Google Drive, another tenant or SharePoint on-premises.",
+      "Old InfoPath forms or SharePoint Designer workflows still run important processes."
+    ],
+    "automate": [
+      [
+        "Intranets and portals",
+        "Communication and hub sites with navigation, news, search and branding that match how your company is organised."
+      ],
+      [
+        "Document management",
+        "Libraries, content types, metadata, versioning, retention and approval, so documents are easy to find and properly controlled."
+      ],
+      [
+        "SPFx development",
+        "Custom web parts, extensions and full applications in SPFx with React and TypeScript, using Microsoft Graph and PnPjs."
+      ],
+      [
+        "Migrations",
+        "File shares, Google Workspace, SharePoint on-premises and tenant-to-tenant moves, planned, scripted and verified file by file."
+      ],
+      [
+        "Permissions and security",
+        "Permission audits, external sharing controls, sensitivity labels and access reviews, so the right people see the right content."
+      ],
+      [
+        "Legacy modernisation",
+        "InfoPath forms and SharePoint Designer workflows rebuilt on Power Apps, Power Automate or SPFx before they stop working."
+      ]
+    ],
+    "steps": [
+      "Review the current setup: sites, content, permissions and how people actually work.",
+      "Agree the information architecture, the design and the migration plan.",
+      "Build and configure in a test site or tenant first.",
+      "Migrate or launch in stages, checking content and permissions at each step.",
+      "Hand over admin guides and train site owners."
+    ],
+    "safety_title": "Done carefully, so nothing is lost or exposed",
+    "safety": [
+      "Every migration is verified by file count and size, not by eye.",
+      "Permissions are given through groups, not to individuals.",
+      "External sharing is limited and reviewed.",
+      "Changes are tested on a copy before they touch live sites.",
+      "Custom code follows Microsoft's supported SPFx patterns, so updates don't break it."
+    ],
+    "cases": [
+      "contract-management-platform",
+      "group-document-migration",
+      "infopath-to-spfx-modernisation",
+      "permission-audit-and-security-hardening",
+      "sharepoint-external-sharing-breach",
+      "sharepoint-on-prem-app-modernisation"
+    ],
+    "faq": [
+      [
+        "Do you work on SharePoint on-premises?",
+        "Yes. I support SharePoint Server applications and plan moves from on-premises to SharePoint Online."
+      ],
+      [
+        "Can you rebuild our intranet?",
+        "Yes, from information architecture and design through to launch, using modern SharePoint and SPFx where needed."
+      ],
+      [
+        "How do you migrate without losing files?",
+        "Inventory first, then a scripted migration in stages, then a file-by-file check of counts, sizes and permissions against the source."
+      ],
+      [
+        "Can you audit who has access to what?",
+        "Yes. I run a permission audit with PowerShell and CSOM, report the risks, and fix them with you."
+      ],
+      [
+        "Do you work with Microsoft partners?",
+        "Yes. I can join a partner's project as a SharePoint or SPFx specialist, or work with your internal IT team directly."
+      ]
+    ],
+    "cta": "Tell me about your SharePoint",
+    "subject": "Project enquiry",
+    "also": [
+      "SharePoint consultant",
+      "SharePoint developer",
+      "SharePoint Online consultant",
+      "SPFx developer",
+      "SharePoint Framework developer",
+      "SharePoint architect",
+      "SharePoint intranet consultant",
+      "SharePoint migration consultant",
+      "SharePoint administrator",
+      "Document management consultant",
+      "SharePoint permissions audit",
+      "InfoPath migration",
+      "SharePoint Designer workflow migration",
+      "Microsoft 365 intranet"
+    ]
+  },
+  {
+    "slug": "digital-transformation-consultant",
+    "name": "Digital transformation",
+    "meta_title": "Digital transformation consultant for Microsoft 365",
+    "meta_description": "Digital transformation consultant: replace paper, email and spreadsheet processes with secure Microsoft 365, SharePoint, Power Platform and Azure systems.",
+    "eyebrow": "Digital transformation consulting",
+    "title": "Digital transformation consultant for Microsoft 365 and the Power Platform",
+    "lede": "I help organisations move from paper, email and spreadsheets to connected digital systems on Microsoft 365, SharePoint, the Power Platform and Azure, one process at a time, with security and adoption planned from the start.",
+    "signs_title": "Signs it's time to digitalise",
+    "signs": [
+      "Important work depends on paper forms, signatures or printed copies.",
+      "Each department keeps its own spreadsheets, and the numbers don't match.",
+      "Managers can't see where work is without asking someone.",
+      "You pay for Microsoft 365 but mostly use it for email.",
+      "New systems were bought but people went back to the old way."
+    ],
+    "automate": [
+      [
+        "Digital roadmap",
+        "A prioritised list of processes to digitalise, with effort, value and the licences each one needs."
+      ],
+      [
+        "Paperless processes",
+        "Paper forms and wet signatures replaced by Power Apps, SharePoint forms and e-signature workflows."
+      ],
+      [
+        "Connected systems",
+        "Microsoft 365 joined up with ERP, finance and line-of-business systems through Power Automate, Azure and APIs."
+      ],
+      [
+        "Collaboration and intranet",
+        "Teams, SharePoint and OneDrive set up so people share and find work in one place."
+      ],
+      [
+        "Data and reporting",
+        "Power BI dashboards on live data from the new systems, so decisions use current numbers."
+      ],
+      [
+        "AI and Copilot readiness",
+        "Permissions, labels and content cleaned up so Microsoft 365 Copilot and AI assistants only see what they should."
+      ]
+    ],
+    "steps": [
+      "Talk to the people doing the work and map the processes that matter most.",
+      "Agree a roadmap: quick wins first, bigger systems after.",
+      "Deliver each process as a small project with its own test and launch.",
+      "Train users and measure adoption, not just delivery.",
+      "Review results and plan the next stage."
+    ],
+    "safety_title": "Change that sticks",
+    "safety": [
+      "Start with processes people already want to change.",
+      "Use the Microsoft 365 licences you have before buying more.",
+      "Security, permissions and data protection are designed in, not added later.",
+      "Every system has an owner inside the business.",
+      "Results are measured: time saved, errors removed, adoption."
+    ],
+    "cases": [
+      "infopath-to-spfx-modernisation",
+      "google-workspace-to-microsoft-365-migration",
+      "contract-management-platform",
+      "finance-capex-approval-system",
+      "genai-internal-assistant",
+      "group-document-migration"
+    ],
+    "faq": [
+      [
+        "Where do we start?",
+        "With one process that's frequent, painful and visible. A quick win builds trust and funding for the rest of the roadmap."
+      ],
+      [
+        "Do we need new software?",
+        "Usually not at first. Most companies already own Microsoft 365, which includes SharePoint, Teams and a large part of the Power Platform."
+      ],
+      [
+        "Can you work with small and medium businesses?",
+        "Yes. The same approach works for a 50-person company and a multi-company group; only the scale changes."
+      ],
+      [
+        "How do you handle resistance to change?",
+        "By involving the people who do the work from the first meeting, training them properly, and fixing what they report quickly after launch."
+      ],
+      [
+        "Do you help prepare for Microsoft 365 Copilot?",
+        "Yes. I review permissions, sharing and sensitivity labels so Copilot doesn't surface content people shouldn't see."
+      ]
+    ],
+    "cta": "Talk about your roadmap",
+    "subject": "Microsoft 365 review call",
+    "also": [
+      "Digital transformation consultant",
+      "Digitalisation consultant",
+      "Digital workplace consultant",
+      "Modern workplace consultant",
+      "Microsoft 365 consultant",
+      "Microsoft 365 architect",
+      "IT consultant",
+      "Technology consultant",
+      "Business systems consultant",
+      "Process improvement consultant",
+      "Microsoft 365 Copilot readiness",
+      "Paperless office consultant",
+      "Change and adoption",
+      "Remote Microsoft consultant"
+    ]
   }
 ]

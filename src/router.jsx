@@ -47,7 +47,11 @@ export function RouterProvider({ initialPath, children }) {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setLoading(false), 420);
     if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.startViewTransition(swap);
+      const t = document.startViewTransition(swap);
+      // A transition is skipped when another navigation starts first; that is expected, not an error.
+      t.ready.catch(() => {});
+      t.finished.catch(() => {});
+      t.updateCallbackDone.catch(() => {});
     } else {
       swap();
     }

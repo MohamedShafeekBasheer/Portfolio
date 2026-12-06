@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const ssrDir = path.join(root, "dist-ssr");
 
-const { render, meta, jsonLd, ROUTES, WORK, SITE, POSTS, URL_BASE, BASE, findPost } = await import(
+const { render, meta, jsonLd, ROUTES, WORK, SITE, POSTS, TOPICS, URL_BASE, BASE, findPost } = await import(
   pathToFileURL(path.join(ssrDir, "entry-server.js")).href
 );
 
@@ -128,6 +128,7 @@ fs.writeFileSync(
     "## Skills", ...pairs(SITE.keyword_groups), "",
     "## Experience", ...SITE.timeline.map(([when, role, org, text]) => `- ${when}: ${role}, ${org}. ${text}`), "",
     "## Pages", ...["hire", "work", "notes", "services", "about", "contact"].map((p) => `- [${p}](${URL_BASE}/${p}/)`), `- [CV (PDF)](${URL_BASE}${SITE.cv_url})`, "",
+    "## Consulting services", ...TOPICS.map((t) => `- [${t.title}](${URL_BASE}/services/${t.slug}/): ${t.meta_description} Also covers: ${t.also.join(", ")}.`), "",
     "## Case studies", ...WORK.map((w) => `- [${w.title}](${URL_BASE}/work/${w.slug}/): ${w.summary}`), "",
     ...(POSTS.length ? ["## Notes", ...POSTS.slice(0, 20).map((p) => `- [${p.title}](${URL_BASE}/notes/${p.slug}/): ${p.summary}`), ""] : []),
     "## Contact", `- Email: ${SITE.email}`, `- LinkedIn: ${SITE.linkedin}`, `- GitHub: ${SITE.github}`, `- Website: ${URL_BASE}/`, "",
