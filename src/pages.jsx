@@ -75,6 +75,14 @@ function Offers() {
   );
 }
 
+// Adds a "Verify on Microsoft Learn" link after the certification row's text.
+function withVerify(items) {
+  const c = SITE.certification;
+  return items.map(([k, v]) => (k === "Certification" && c?.url
+    ? [k, <>{v} <a className="textLink" href={c.url} rel="noopener" target="_blank">Verify on Microsoft Learn</a></>]
+    : [k, v]));
+}
+
 function Defs({ items }) {
   return (
     <dl className="defs">
@@ -366,7 +374,7 @@ function About() {
         </section>
         <section className="reportSection">
           <h2 className="reportHeading">Credentials</h2>
-          <Defs items={SITE.credentials} />
+          <Defs items={withVerify(SITE.credentials)} />
         </section>
       </article>
       <section>
@@ -520,7 +528,7 @@ function Hire() {
 
       <section className="card">
         <h2>Quick facts</h2>
-        <Defs items={SITE.quick_facts} />
+        <Defs items={withVerify(SITE.quick_facts)} />
       </section>
 
       <section className="card">
@@ -623,6 +631,7 @@ function Contact() {
           <Defs items={[
             ["Email", <a className="textLink" href={`mailto:${SITE.email}`}>{SITE.email}</a>],
             ["LinkedIn", <a className="textLink" href={SITE.linkedin} rel="me noopener" target="_blank">linkedin.com/in/mdshafeek</a>],
+            ["Microsoft Learn", <a className="textLink" href={SITE.microsoft_learn} rel="me noopener" target="_blank">Profile and credentials</a>],
             ["Based in", SITE.location],
             ["Open to", "Remote consulting worldwide, contracts, and full-time roles abroad (relocating with family)"],
           ]} />

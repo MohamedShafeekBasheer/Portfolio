@@ -146,7 +146,7 @@
   "credentials": [
     [
       "Certification",
-      "Microsoft Certified: Power Platform Fundamentals (PL-900)"
+      "Microsoft Certified: Power Platform Fundamentals (PL-900), issued by Microsoft, January 2025. Credential ID A770868A137CE3D6."
     ],
     [
       "In progress",
@@ -241,7 +241,7 @@
     ],
     [
       "Certification",
-      "Microsoft Certified: Power Platform Fundamentals (PL-900); PL-400 and PL-600 in progress"
+      "Microsoft Certified: Power Platform Fundamentals (PL-900), January 2025, Credential ID A770868A137CE3D6; PL-400 and PL-600 in progress"
     ]
   ],
   "keyword_groups": [
@@ -321,5 +321,14 @@
   "goatcounter_code": "",
   "github": "https://github.com/MohamedShafeekBasheer",
   "alternate_names": [],
-  "indexnow_key": "bf2ac57f5e374f87a9f54dc112f97700"
+  "indexnow_key": "bf2ac57f5e374f87a9f54dc112f97700",
+  "certification": {
+    "name": "Microsoft Certified: Power Platform Fundamentals (PL-900)",
+    "issuer": "Microsoft",
+    "earned": "2025-01-04",
+    "earned_label": "January 2025",
+    "credential_id": "A770868A137CE3D6",
+    "url": "https://learn.microsoft.com/en-us/users/mohamedshafeek/credentials/a770868a137ce3d6"
+  },
+  "microsoft_learn": "https://learn.microsoft.com/en-us/users/mohamedshafeek/"
 }

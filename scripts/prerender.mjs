@@ -131,7 +131,8 @@ fs.writeFileSync(
     "## Consulting services", ...TOPICS.map((t) => `- [${t.title}](${URL_BASE}/services/${t.slug}/): ${t.meta_description} Also covers: ${t.also.join(", ")}.`), "",
     "## Case studies", ...WORK.map((w) => `- [${w.title}](${URL_BASE}/work/${w.slug}/): ${w.summary}`), "",
     ...(POSTS.length ? ["## Notes", ...POSTS.slice(0, 20).map((p) => `- [${p.title}](${URL_BASE}/notes/${p.slug}/): ${p.summary}`), ""] : []),
-    "## Contact", `- Email: ${SITE.email}`, `- LinkedIn: ${SITE.linkedin}`, `- GitHub: ${SITE.github}`, `- Website: ${URL_BASE}/`, "",
+    "## Contact", `- Email: ${SITE.email}`, `- LinkedIn: ${SITE.linkedin}`, `- GitHub: ${SITE.github}`, `- Microsoft Learn: ${SITE.microsoft_learn}`, `- Website: ${URL_BASE}/`, "",
+    "## Certification", `- ${SITE.certification.name}, issued by ${SITE.certification.issuer} on ${SITE.certification.earned}. Credential ID ${SITE.certification.credential_id}. Verify: ${SITE.certification.url}`, "",
   ].join("\n"),
 );
 
