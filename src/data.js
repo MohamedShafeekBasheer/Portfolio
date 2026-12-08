@@ -67,7 +67,7 @@ const PERSON = {
   name: SITE.name,
   ...(SITE.alternate_names.length ? { alternateName: SITE.alternate_names } : {}),
   jobTitle: SITE.role,
-  description: SITE.home_description,
+  description: SITE.summary,
   url: `${URL_BASE}/`,
   image: `${URL_BASE}/img/portrait-card-hero.jpg`,
   email: `mailto:${SITE.email}`,
@@ -201,8 +201,11 @@ function pageMeta(rawPath) {
       schema: [SERVICE, crumbs([["/", "Home"], ["/services/", "Services"]])] };
   if (path === "/about/")
     return { ...base, ogType: "profile", title: `About — ${SITE.name}, Microsoft 365 consultant`,
-      description: `${SITE.name}: Microsoft 365 and SharePoint architect for a multi-company group in the GCC, with Big Four experience. Open to roles across the Middle East and Asia.`,
-      schema: [crumbs([["/", "Home"], ["/about/", "About"]]), { "@type": "ProfilePage", mainEntity: { "@id": `${URL_BASE}/#person` } }] };
+      description: `${SITE.name}: senior SharePoint and Microsoft 365 consultant in the GCC. SPFx, Power Platform, migrations and M365 security. Background, credentials and FAQ.`,
+      schema: [crumbs([["/", "Home"], ["/about/", "About"]]), { "@type": "ProfilePage", mainEntity: { "@id": `${URL_BASE}/#person` } }, {
+        "@type": "FAQPage",
+        mainEntity: SITE.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      }] };
   if (path === "/contact/")
     return { ...base, title: `Contact ${SITE.name} — SharePoint consultant`,
       description: "Contact Mohamed Shafeek for SharePoint, Power Apps and Microsoft 365 consulting, projects, or roles abroad.",
