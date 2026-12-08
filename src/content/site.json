@@ -242,6 +242,10 @@
     [
       "Certification",
       "Microsoft Certified: Power Platform Fundamentals (PL-900), January 2025, Credential ID A770868A137CE3D6; PL-400 and PL-600 in progress"
+    ],
+    [
+      "Microsoft Learn",
+      "8 learning paths (trophies) and 58 modules (badges) completed, including Power Automate, Power Apps, SPFx web parts, Azure Functions and Microsoft 365 Fundamentals"
     ]
   ],
   "keyword_groups": [
@@ -357,5 +361,28 @@
       "How do you contact Mohamed Shafeek?",
       "Through the contact page on this site, or on LinkedIn."
     ]
-  ]
+  ],
+  "learn_training": {
+    "badges": 58,
+    "trophies": 8,
+    "as_of": "December 2026",
+    "paths": [
+      "Automate a business process using Power Automate",
+      "Create and manage canvas apps with Power Apps",
+      "AZ-204: Implement Azure Functions",
+      "Extend Microsoft 365 – Fundamental",
+      "MS-900 Microsoft 365 Fundamentals: Describe Microsoft 365 apps and services",
+      "MS-900 Microsoft 365 Fundamentals: Describe Microsoft 365 security and compliance capabilities",
+      "MS-900 Microsoft 365 Fundamentals: Describe Microsoft 365 pricing, licensing, and support",
+      "Use the Microsoft service adoption framework to drive adoption in your enterprise"
+    ],
+    "modules_sample": [
+      "Develop web parts with the SharePoint Framework",
+      "Build approval flows with Power Automate",
+      "Create tables in Dataverse",
+      "Describe the data compliance and data governance solutions of Microsoft Purview",
+      "Describe access management capabilities of Microsoft Entra ID",
+      "Create Adaptive Card Extensions (ACE) for Microsoft Viva Connections"
+    ]
+  }
 }
