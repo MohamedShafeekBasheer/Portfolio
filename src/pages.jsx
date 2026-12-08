@@ -376,6 +376,10 @@ function About() {
           <h2 className="reportHeading">Credentials</h2>
           <Defs items={withVerify(SITE.credentials)} />
         </section>
+        <section className="reportSection">
+          <h2 className="reportHeading">Quick answers</h2>
+          <Defs items={SITE.faq} />
+        </section>
       </article>
       <section>
         <div className="sectionHead"><h2>Experience</h2></div>

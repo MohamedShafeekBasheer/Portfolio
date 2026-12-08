@@ -11,7 +11,7 @@
   "home_description": "SharePoint, Power Platform and Microsoft 365 consultant for digital transformation and business process automation. Freelance and remote, worldwide.",
   "headline": "I own Microsoft 365 platforms end to end — architecture, development, security and governance — for companies that need more than a working form.",
   "intro": [
-    "SharePoint Developer and Microsoft 365 Architect. I'm the sole owner of SharePoint, Microsoft 365 and the Power Platform across a five-company industrial group in the GCC, where I delivered seven production systems across six business functions in twelve months. Before that: a Big Four global delivery centre and an IT services firm, delivering for clients in the US, UK, Canada and the GCC."
+    "Senior SharePoint and Microsoft 365 consultant. I'm the sole owner of SharePoint, Microsoft 365 and the Power Platform across a five-company industrial group in the GCC, where I delivered seven production systems across six business functions in twelve months. Before that: a Big Four global delivery centre and an IT services firm, delivering for clients in the US, UK, Canada and the GCC."
   ],
   "availability": {
     "short": "Open to roles and consulting.",
@@ -330,5 +330,32 @@
     "credential_id": "A770868A137CE3D6",
     "url": "https://learn.microsoft.com/en-us/users/mohamedshafeek/credentials/a770868a137ce3d6"
   },
-  "microsoft_learn": "https://learn.microsoft.com/en-us/users/mohamedshafeek/"
+  "microsoft_learn": "https://learn.microsoft.com/en-us/users/mohamedshafeek/",
+  "summary": "Mohamed Shafeek is a senior SharePoint and Microsoft 365 consultant based in the GCC, Middle East. He has worked in SharePoint, Microsoft 365 and the Power Platform since December 2021, at an IT services firm, a Big Four global delivery centre and a multi-company industrial group, and specialises in SharePoint Online, SharePoint Framework (SPFx) development, Power Apps and Power Automate, Microsoft 365 migrations, and Microsoft 365 security and governance.",
+  "faq": [
+    [
+      "Who is Mohamed Shafeek?",
+      "Mohamed Shafeek is a senior SharePoint and Microsoft 365 consultant based in the GCC, Middle East. He has worked in SharePoint, Microsoft 365 and the Power Platform since December 2021, at an IT services firm, a Big Four global delivery centre and a multi-company industrial group, and specialises in SharePoint Online, SharePoint Framework (SPFx) development, Power Apps and Power Automate, Microsoft 365 migrations, and Microsoft 365 security and governance."
+    ],
+    [
+      "What does Mohamed Shafeek specialise in?",
+      "SharePoint Online architecture and administration, custom SharePoint Framework (SPFx) development in React and TypeScript, Power Apps and Power Automate solutions, business process automation, SharePoint and Google Workspace migrations to Microsoft 365, and Microsoft 365 security: permission audits, external sharing, Conditional Access and DLP."
+    ],
+    [
+      "What has he delivered?",
+      "Seven production systems in twelve months for a five-company industrial group, including a contract management platform on SPFx and Azure, a 45,000-document SharePoint migration verified with zero loss, and the retirement of eight InfoPath forms used by 500+ people. Earlier, he worked on a Google Workspace to Microsoft 365 migration for 5,000+ users and built 10+ Power Apps with 50+ Power Automate workflows."
+    ],
+    [
+      "Which certifications does he hold?",
+      "Microsoft Certified: Power Platform Fundamentals (PL-900), issued by Microsoft in January 2025 and verifiable on Microsoft Learn. PL-400 and PL-600 are in progress."
+    ],
+    [
+      "Where is he based, and where does he work?",
+      "He is based in the GCC, Middle East, and works remotely with teams in any time zone. He is open to roles in the GCC and Middle East, Singapore and India."
+    ],
+    [
+      "How do you contact Mohamed Shafeek?",
+      "Through the contact page on this site, or on LinkedIn."
+    ]
+  ]
 }
