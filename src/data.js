@@ -65,7 +65,7 @@ const PERSON = {
   "@type": "Person",
   "@id": `${URL_BASE}/#person`,
   name: SITE.name,
-  alternateName: SITE.alternate_names,
+  ...(SITE.alternate_names.length ? { alternateName: SITE.alternate_names } : {}),
   jobTitle: SITE.role,
   description: SITE.home_description,
   url: `${URL_BASE}/`,

@@ -1,5 +1,5 @@
 ---
-title: "Freelance SharePoint consultant or Microsoft partner: which do you need?"
+title: "Freelance SharePoint consultant or Microsoft partner?"
 date: 2026-12-06
 summary: An honest comparison of hiring an independent SharePoint or Power Platform consultant versus a Microsoft partner firm, with the questions that decide it.
 description: "Freelance SharePoint consultant or Microsoft partner? Cost, risk, speed and support compared, with a checklist to decide which fits your project."

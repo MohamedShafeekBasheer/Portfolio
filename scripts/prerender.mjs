@@ -121,7 +121,7 @@ fs.writeFileSync(
   [
     `# ${SITE.name}`, "",
     `> ${SITE.role} · ${SITE.location}. ${SITE.home_description}`, "",
-    `Also known as: ${SITE.alternate_names.join(", ")}.`, "",
+    ...(SITE.alternate_names.length ? [`Also known as: ${SITE.alternate_names.join(", ")}.`, ""] : []),
     "## Summary", ...SITE.about, "",
     "## Quick facts", ...pairs(SITE.quick_facts), "",
     "## Roles open to", ...SITE.target_roles.map((r) => `- ${r}`), `Locations: ${SITE.target_locations}`, "",
