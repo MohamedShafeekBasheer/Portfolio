@@ -71,7 +71,7 @@ const PERSON = {
   url: `${URL_BASE}/`,
   image: `${URL_BASE}/img/portrait-card-hero.jpg`,
   email: `mailto:${SITE.email}`,
-  sameAs: [SITE.linkedin, SITE.github],
+  sameAs: [SITE.linkedin, SITE.github, SITE.microsoft_learn].filter(Boolean),
   homeLocation: { "@type": "Place", name: "GCC, Middle East" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Anna University" },
   knowsLanguage: ["en", "ta"],
@@ -83,8 +83,12 @@ const PERSON = {
   })),
   hasCredential: {
     "@type": "EducationalOccupationalCredential",
-    name: "PL-900: Microsoft Power Platform Fundamentals",
+    name: SITE.certification.name,
     credentialCategory: "certification",
+    identifier: SITE.certification.credential_id,
+    dateCreated: SITE.certification.earned,
+    url: SITE.certification.url,
+    recognizedBy: { "@type": "Organization", name: SITE.certification.issuer, url: "https://learn.microsoft.com/" },
   },
   knowsAbout: [
     "Digital transformation", "Business process automation", "Workflow automation", "Low-code development", "Document management",
