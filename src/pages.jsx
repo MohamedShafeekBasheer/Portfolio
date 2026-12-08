@@ -228,6 +228,7 @@ function Services() {
         <h1>Freelance SharePoint developer &amp; Microsoft 365 consultant</h1>
         <p className="lede">I take on freelance SharePoint, SPFx and Power Platform work directly with companies, remotely and in any time zone. Start with a one-hour call if you're not sure what you need.</p>
       </section>
+      <h2 className="srOnly">Ways to work together</h2>
       <Offers />
       {AREAS.length > 0 && (
         <section className="card">
@@ -473,6 +474,7 @@ function Note({ meta }) {
         <header className="reportHead">
           <div className="reportMeta">
             <span className="cellRef">{fmtDate(meta.date)}</span>
+            <span className="eyebrow">By {SITE.name}</span>
             {meta.tags.map((t) => <span className="eyebrow" key={t}>{t}</span>)}
           </div>
           <h1 className="reportTitle">{meta.title}</h1>

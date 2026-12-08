@@ -428,6 +428,324 @@
     "automate_title": "What I deliver"
   },
   {
+    "slug": "sharepoint-migration",
+    "name": "SharePoint migration",
+    "meta_title": "SharePoint migration specialist",
+    "meta_description": "SharePoint migration specialist: file shares, Google Workspace, SharePoint on-premises and tenant-to-tenant moves to SharePoint Online, verified file by file.",
+    "eyebrow": "SharePoint migration",
+    "title": "SharePoint and Microsoft 365 migration specialist",
+    "lede": "I plan and run migrations into SharePoint Online and Microsoft 365: file shares, Google Workspace, older SharePoint and other tenants. Every migration ends with a file-by-file reconciliation, so you know nothing was lost.",
+    "signs_title": "When a migration needs a specialist",
+    "signs": [
+      "Content is spread across file shares, Google Drive, old SharePoint sites or another tenant.",
+      "Nobody knows how many files there are, who owns them or who can see them.",
+      "The business can't stop working while the move happens.",
+      "A previous migration lost files, metadata or permissions.",
+      "Several companies or departments need to end up in one well-structured tenant."
+    ],
+    "automate_title": "What I migrate",
+    "automate": [
+      [
+        "File shares and document libraries",
+        "Network drives and older libraries moved into a new SharePoint structure, reorganised rather than copied as-is."
+      ],
+      [
+        "Google Workspace to Microsoft 365",
+        "Drive and Shared Drives to SharePoint, Google Sites to SharePoint, Gmail to Exchange Online and Groups to Microsoft 365 Groups and Teams."
+      ],
+      [
+        "Tenant to tenant",
+        "Content moved between Microsoft 365 tenants after a merger, split or restructuring, using service accounts instead of user passwords."
+      ],
+      [
+        "SharePoint on-premises",
+        "Sites and business apps assessed, cleaned up and moved to SharePoint Online, with legacy workflows rebuilt in Power Automate."
+      ],
+      [
+        "Metadata and permissions",
+        "Columns, versions, authors, dates and permissions carried across where the tools allow it, and checked afterwards."
+      ],
+      [
+        "Validation and reporting",
+        "Source and destination reconciled by count and size, with a report the business can sign off."
+      ]
+    ],
+    "steps": [
+      "Inventory the source: how many files, how big, who owns them and who has access.",
+      "Design the target structure in SharePoint and map every source to its destination.",
+      "Run a pilot on a sample, check the result with the people who own the content, and adjust.",
+      "Migrate in stages with delta syncs, so people keep working until cutover.",
+      "Reconcile source against destination, fix any gaps, and hand over a sign-off report."
+    ],
+    "safety_title": "How I make sure nothing is lost",
+    "safety": [
+      "Nothing is deleted at the source until the business signs off the migrated copy.",
+      "Every batch is reconciled by file count and total size, not checked by eye.",
+      "Files that fail (long paths, blocked types, locked files) are listed and fixed, not skipped silently.",
+      "Permissions are rebuilt with groups, and anything shared externally is reviewed first.",
+      "Service accounts and migration tools are removed when the project ends."
+    ],
+    "cases": [
+      "group-document-migration",
+      "google-workspace-to-microsoft-365-migration",
+      "tenant-to-tenant-migration-platform",
+      "sharepoint-on-prem-app-modernisation",
+      "infopath-to-spfx-modernisation"
+    ],
+    "faq": [
+      [
+        "Which migration tools do you use?",
+        "Whatever fits the source and budget: ShareGate, AvePoint, Cloudiway and Microsoft's own Migration Manager and SharePoint Migration Tool. For unusual cases I've written custom C# tooling."
+      ],
+      [
+        "Will we lose metadata or version history?",
+        "Created and modified dates, authors and most metadata can be kept with the right tool. Version history is supported by some tools and not others; I'll tell you what's possible before we start."
+      ],
+      [
+        "Can people keep working during the migration?",
+        "Yes. Most content is copied in advance, then a final delta sync runs at cutover, so the switch takes hours rather than days."
+      ],
+      [
+        "How do you prove nothing was lost?",
+        "By reconciling the source and destination file by file: counts and sizes per library, with every difference explained. On a 45,000-document migration this showed zero loss."
+      ],
+      [
+        "Do you migrate email too?",
+        "Yes, as part of a Google Workspace to Microsoft 365 move: Gmail to Exchange Online, alongside Drive, Sites and Groups."
+      ]
+    ],
+    "cta": "Tell me about your migration",
+    "subject": "Project enquiry",
+    "also": [
+      "SharePoint migration specialist",
+      "SharePoint migration consultant",
+      "SharePoint Online migration",
+      "File share to SharePoint migration",
+      "Google Workspace to Microsoft 365 migration",
+      "Google Drive to SharePoint migration",
+      "Tenant-to-tenant migration",
+      "SharePoint on-premises to Online",
+      "SharePoint 2013 / 2016 / 2019 migration",
+      "ShareGate migration",
+      "AvePoint migration",
+      "Microsoft 365 migration consultant",
+      "Document migration",
+      "Data migration validation"
+    ]
+  },
+  {
+    "slug": "spfx-development",
+    "name": "SPFx development",
+    "meta_title": "SPFx developer: custom SharePoint development",
+    "meta_description": "SharePoint Framework (SPFx) developer: custom web parts, extensions and full applications in React and TypeScript, connected to Microsoft Graph and Azure.",
+    "eyebrow": "SharePoint development",
+    "title": "SharePoint Framework (SPFx) developer for custom SharePoint solutions",
+    "lede": "When out-of-the-box SharePoint and Power Apps aren't enough, I build custom solutions with the SharePoint Framework: web parts, extensions and full applications in React and TypeScript, connected to Microsoft Graph, REST APIs and Azure.",
+    "signs_title": "When you need custom SharePoint development",
+    "signs": [
+      "A business process needs a better interface than a list form or a Power App can give.",
+      "The intranet needs features SharePoint doesn't have, such as data from another system.",
+      "Old InfoPath forms, script editor web parts or classic customisations have to be replaced.",
+      "Data must come from Azure, an internal database or an external API, securely.",
+      "An existing SPFx solution is slow, fragile or stuck on an old version."
+    ],
+    "automate_title": "What I build",
+    "automate": [
+      [
+        "Custom web parts",
+        "React and TypeScript web parts for intranets and team sites: dashboards, directories, world clocks, live data panels and forms."
+      ],
+      [
+        "Full applications in SharePoint",
+        "Multi-screen business applications hosted in SharePoint, such as contract management and audit tracking, with their own data and workflow."
+      ],
+      [
+        "Extensions",
+        "Application customisers, field customisers and command sets that change how lists and pages behave."
+      ],
+      [
+        "Integration",
+        "Microsoft Graph, SharePoint REST and PnPjs, plus Azure Functions as a secure back end for databases and external services."
+      ],
+      [
+        "Legacy replacement",
+        "InfoPath forms, classic SharePoint apps and script customisations rebuilt as supported SPFx solutions."
+      ],
+      [
+        "Maintenance and upgrades",
+        "Existing SPFx solutions reviewed, fixed and moved to current SPFx and Node versions."
+      ]
+    ],
+    "steps": [
+      "Agree what the solution must do and confirm that SPFx is the right tool (sometimes a Power App is cheaper).",
+      "Design the data, the security model and how it connects to other systems.",
+      "Build in a developer tenant or test site, with code in source control.",
+      "Test with users, then package and deploy through the tenant app catalogue.",
+      "Hand over the code, build instructions and documentation."
+    ],
+    "safety_title": "Custom code that's safe to run",
+    "safety": [
+      "Secrets stay in Azure Key Vault or on the server, never in browser code.",
+      "Calls to Microsoft Graph use the minimum API permissions needed, approved by your admin.",
+      "Users are authenticated with Entra ID; the solution only shows what they're allowed to see.",
+      "Code follows Microsoft's supported SPFx patterns, so SharePoint updates don't break it.",
+      "You own the source code and can build and deploy it without me."
+    ],
+    "cases": [
+      "contract-management-platform",
+      "infopath-to-spfx-modernisation",
+      "internal-audit-observation-platform",
+      "intranet-world-clock-and-weather-web-parts",
+      "sharepoint-on-prem-app-modernisation",
+      "enterprise-risk-and-workflow-apps"
+    ],
+    "faq": [
+      [
+        "SPFx or Power Apps?",
+        "Power Apps is faster to build and easier for your team to change. SPFx suits richer interfaces, heavy data, complex integration or features Power Apps can't do. I'll recommend one per requirement."
+      ],
+      [
+        "Which technologies do you use?",
+        "SPFx with React and TypeScript, Fluent UI, PnPjs, Microsoft Graph and SharePoint REST, and Azure Functions, Azure SQL and Key Vault for back ends."
+      ],
+      [
+        "Can SPFx connect to our internal database?",
+        "Yes, through a secure API such as an Azure Function, rather than from the browser directly. I've built this for a live data warehouse."
+      ],
+      [
+        "Who owns the code?",
+        "You do. You get the source, build instructions and documentation, so any SPFx developer can maintain it."
+      ],
+      [
+        "Can you fix an SPFx solution someone else built?",
+        "Yes. I start with a code review, then fix the most important problems: errors, performance, security and outdated versions."
+      ]
+    ],
+    "cta": "Tell me what you need built",
+    "subject": "Project enquiry",
+    "also": [
+      "SPFx developer",
+      "SharePoint Framework developer",
+      "SharePoint developer",
+      "Custom SharePoint web parts",
+      "SharePoint React developer",
+      "SharePoint TypeScript developer",
+      "Microsoft Graph integration",
+      "PnPjs",
+      "Fluent UI",
+      "SharePoint extensions",
+      "InfoPath replacement",
+      "SharePoint application development",
+      "SharePoint Online developer",
+      "Freelance SPFx developer"
+    ]
+  },
+  {
+    "slug": "sharepoint-governance-security",
+    "name": "SharePoint governance & security",
+    "meta_title": "SharePoint governance & security consultant",
+    "meta_description": "SharePoint and Microsoft 365 governance and security: permission audits, external sharing control, Conditional Access, DLP and Copilot readiness.",
+    "eyebrow": "Governance and security",
+    "title": "SharePoint governance and Microsoft 365 security consultant",
+    "lede": "I find out who can see what in SharePoint and Microsoft 365, close the gaps, and set up rules that keep it under control: permission audits, external sharing, Conditional Access, data loss prevention and Copilot readiness.",
+    "signs_title": "Signs your SharePoint needs a governance review",
+    "signs": [
+      "Nobody can say who has access to sensitive libraries.",
+      "Files are shared with \"Anyone\" links or with guests nobody remembers inviting.",
+      "Sites are created freely and never cleaned up.",
+      "You're about to roll out Microsoft 365 Copilot and worry about what it will surface.",
+      "An incident or audit finding has already happened."
+    ],
+    "automate_title": "What I deliver",
+    "automate": [
+      [
+        "Permission audits",
+        "PowerShell and CSOM scripts that report who has access to every site, library and item, repeatable instead of manual."
+      ],
+      [
+        "External sharing control",
+        "Every external link, guest and anonymous link listed, reviewed and fixed, with sharing policy set at tenant and site level."
+      ],
+      [
+        "Conditional Access",
+        "Policies for MFA, risky sign-ins and access from unmanaged devices, rolled out in report-only mode first."
+      ],
+      [
+        "Data loss prevention",
+        "Microsoft Purview DLP policies and sensitivity labels for the data your organisation classifies as sensitive."
+      ],
+      [
+        "Governance rules",
+        "Site creation, ownership, naming, lifecycle and review rules that site owners can actually follow."
+      ],
+      [
+        "Copilot readiness",
+        "Oversharing found and fixed before Microsoft 365 Copilot can surface it."
+      ]
+    ],
+    "steps": [
+      "Agree the scope and get read-only access for the audit.",
+      "Run the audit and report findings by risk, in plain language.",
+      "Agree the fixes with the business owners of the content.",
+      "Apply the fixes in a controlled order, so business-critical sharing isn't broken by accident.",
+      "Hand over the policies, scripts and a schedule for repeating the audit."
+    ],
+    "safety_title": "How I keep the review safe",
+    "safety": [
+      "The audit starts read-only; nothing changes until you approve it.",
+      "Access is removed in a planned order, with owners told in advance.",
+      "Conditional Access policies are tested in report-only mode before they're enforced.",
+      "Every change is logged, so it can be explained or reversed.",
+      "Findings are shared only with the people you name."
+    ],
+    "cases": [
+      "sharepoint-external-sharing-breach",
+      "permission-audit-and-security-hardening",
+      "google-workspace-to-microsoft-365-migration",
+      "group-document-migration"
+    ],
+    "faq": [
+      [
+        "How long does a permission audit take?",
+        "For a small tenant, a few days. For several companies on one tenant, longer. Scripts make it repeatable, so later audits are quick."
+      ],
+      [
+        "Do you need global admin rights?",
+        "For the audit, read access to SharePoint is often enough. Changes to sharing policy and Conditional Access need admin roles, used only for approved changes."
+      ],
+      [
+        "Can you respond to an incident?",
+        "Yes. I've removed all unauthorised external access from a tenant within 48 hours of a live incident, and tightened sharing so it didn't recur."
+      ],
+      [
+        "What do we need to do before Copilot?",
+        "Find oversharing (broad groups, Anyone links, Everyone permissions), fix it, and label sensitive content. Copilot only shows what users can already access, so permissions are the control."
+      ],
+      [
+        "Do you set up Microsoft Purview?",
+        "Yes, DLP policies and sensitivity labels, based on the data classification your organisation agrees."
+      ]
+    ],
+    "cta": "Book a governance review",
+    "subject": "Microsoft 365 review call",
+    "also": [
+      "SharePoint governance consultant",
+      "SharePoint security consultant",
+      "SharePoint permissions audit",
+      "Microsoft 365 security consultant",
+      "External sharing review",
+      "Conditional Access",
+      "Data loss prevention (DLP)",
+      "Microsoft Purview",
+      "Sensitivity labels",
+      "Microsoft 365 Copilot readiness",
+      "Oversharing review",
+      "SharePoint information governance",
+      "Microsoft 365 tenant hardening",
+      "SharePoint administration"
+    ]
+  },
+  {
     "slug": "sharepoint-consultant-uae",
     "kind": "location",
     "name": "UAE",

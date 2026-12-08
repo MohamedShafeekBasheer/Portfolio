@@ -313,7 +313,7 @@ h3 { font-size: var(--ms-size-h3); }
   background: var(--ms-sev-healthy-bg); color: var(--ms-sev-healthy-ink);
 }
 .statusPill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
-.statusPillWarn { background: var(--ms-sev-high-bg); color: var(--ms-sev-high); }
+.statusPillWarn { background: var(--ms-sev-high-bg); color: #7a4f0e; } /* darker than --ms-warning for 4.5:1 contrast on the pale background */
 .statusPillCritical { background: var(--ms-sev-critical-bg); color: var(--ms-sev-critical); }
 .statusPillDark { background: var(--ms-olive-raised); color: var(--ms-accent); }
 
