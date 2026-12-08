@@ -134,6 +134,7 @@ fs.writeFileSync(
     "## Case studies", ...WORK.map((w) => `- [${w.title}](${URL_BASE}/work/${w.slug}/): ${w.summary}`), "",
     ...(POSTS.length ? ["## Notes", ...POSTS.slice(0, 20).map((p) => `- [${p.title}](${URL_BASE}/notes/${p.slug}/): ${p.summary}`), ""] : []),
     "## Contact", `- Email: ${SITE.email}`, `- LinkedIn: ${SITE.linkedin}`, `- GitHub: ${SITE.github}`, `- Microsoft Learn: ${SITE.microsoft_learn}`, `- Website: ${URL_BASE}/`, "",
+    "## Microsoft Learn training", `${SITE.learn_training.trophies} learning paths and ${SITE.learn_training.badges} modules completed (${SITE.learn_training.as_of}). Profile: ${SITE.microsoft_learn}`, ...SITE.learn_training.paths.map((t) => `- ${t}`), "",
     "## Certification", `- ${SITE.certification.name}, issued by ${SITE.certification.issuer} on ${SITE.certification.earned}. Credential ID ${SITE.certification.credential_id}. Verify: ${SITE.certification.url}`, "",
   ].join("\n"),
 );

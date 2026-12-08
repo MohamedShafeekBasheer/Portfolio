@@ -78,7 +78,9 @@ function Offers() {
 // Adds a "Verify on Microsoft Learn" link after the certification row's text.
 function withVerify(items) {
   const c = SITE.certification;
-  return items.map(([k, v]) => (k === "Certification" && c?.url
+  return items.map(([k, v]) => (k === "Microsoft Learn" && SITE.microsoft_learn
+    ? [k, <>{v}. <a className="textLink" href={SITE.microsoft_learn} rel="noopener" target="_blank">See profile</a></>]
+    : k === "Certification" && c?.url
     ? [k, <>{v} <a className="textLink" href={c.url} rel="noopener" target="_blank">Verify on Microsoft Learn</a></>]
     : [k, v]));
 }
@@ -376,6 +378,17 @@ function About() {
           <h2 className="reportHeading">Credentials</h2>
           <Defs items={withVerify(SITE.credentials)} />
         </section>
+        {SITE.learn_training && (
+          <section className="reportSection">
+            <h2 className="reportHeading">Microsoft Learn training</h2>
+            <div className="reportBody">
+              <p>{SITE.learn_training.trophies} learning paths and {SITE.learn_training.badges} modules completed on Microsoft Learn ({SITE.learn_training.as_of}). These are training completions, not certification exams. <a className="textLink" href={SITE.microsoft_learn} rel="me noopener" target="_blank">See them on Microsoft Learn</a>.</p>
+              <p><strong>Learning paths:</strong></p>
+              <ul>{SITE.learn_training.paths.map((t) => <li key={t}>{t}</li>)}</ul>
+              <p><strong>Modules include:</strong> {SITE.learn_training.modules_sample.join("; ")}.</p>
+            </div>
+          </section>
+        )}
         <section className="reportSection">
           <h2 className="reportHeading">Quick answers</h2>
           <Defs items={SITE.faq} />
