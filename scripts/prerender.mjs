@@ -25,6 +25,8 @@ const CSP = [
   `img-src 'self' data:${SITE.goatcounter_code ? ` https://${SITE.goatcounter_code}.goatcounter.com` : ""}`, "font-src 'self'",
   "connect-src 'self' https://formspree.io", "form-action 'self' https://formspree.io mailto:",
   "base-uri 'self'", "object-src 'none'", "manifest-src 'self'", "worker-src 'self'",
+  // No embedding of other sites or media from elsewhere, and any stray http:// request is upgraded to https://.
+  "frame-src 'none'", "child-src 'none'", "media-src 'self'", "upgrade-insecure-requests",
 ].join("; ");
 
 function head(m) {
