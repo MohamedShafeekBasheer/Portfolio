@@ -538,3 +538,5 @@ textarea.input { resize: vertical; min-height: 120px; }
 .fieldError { margin: 0; font-size: 0.875rem; color: #a3261b; }
 .input[aria-invalid="true"] { border-color: #a3261b; }
 .formPrivacy { margin: var(--ms-space-2) 0 0; font-size: 0.8125rem; color: var(--ms-text-on-light-muted); }
+.waLinks { display: grid; gap: var(--ms-space-1); margin-top: var(--ms-space-1); }
+.waLinks .button { font-size: 0.875rem; white-space: normal; justify-content: flex-start; text-align: left; }

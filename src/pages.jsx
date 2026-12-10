@@ -678,12 +678,26 @@ function Contact() {
     <Page title="Contact" primary={false}>
       <section>
         <h1>Contact</h1>
-        <p className="lede">The quickest way to reach me is the form below or email. I reply by email, usually within one working day (GCC time). I don't take unscheduled calls; if a call would help, I'll reply with a few times that suit both of us.</p>
+        <p className="lede">The quickest way to reach me is the form below or email. I reply by email or WhatsApp, usually within one working day (GCC time). I don't take unscheduled calls; if a call would help, I'll reply with a few times that suit both of us.</p>
       </section>
       <div className="contactWays">
         <a className="card contactWay" href="#f-name"><span className="cardLabel">Fastest</span><strong>Send a message</strong><span>Use the form below. It takes a minute.</span></a>
         <a className="card contactWay" href={`mailto:${SITE.email}?subject=${encodeURIComponent("Website enquiry")}`}><span className="cardLabel">Email</span><strong>Email me directly</strong><span>{SITE.email}</span></a>
         <a className="card contactWay" href={SITE.linkedin} rel="me noopener" target="_blank"><span className="cardLabel">LinkedIn</span><strong>Message me on LinkedIn</strong><span>linkedin.com/in/mdshafeek</span></a>
+        {SITE.whatsapp?.length > 0 && (
+          <div className="card contactWay">
+            <span className="cardLabel">WhatsApp</span><strong>Chat on WhatsApp</strong>
+            <span>Messages only, please. I'll reply when I can.</span>
+            <div className="waLinks">
+              {SITE.whatsapp.map(([where, num, shown]) => (
+                <a key={num} className="button buttonGhost" rel="noopener noreferrer" target="_blank"
+                  href={`https://wa.me/${num}?text=${encodeURIComponent("Hi Mohamed, I found your portfolio and would like to talk about ")}`}
+                  aria-label={`WhatsApp ${where}: ${shown} (opens WhatsApp)`}
+                  onClick={() => trackEvent(`whatsapp:${where}`)}>{where} · {shown}</a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
       <div className="formGrid">
         <form className="card form" name="contact" method="POST" action={formspree || `mailto:${SITE.email}`} onSubmit={onSubmit} noValidate>
@@ -712,7 +726,7 @@ function Contact() {
           <p className="cardLabel">Good to know</p>
           <Defs items={[
             ["Replies", "By email, usually within one working day"],
-            ["Calls", "By appointment only. I'll suggest times by email"],
+            ["Calls", "By appointment only. I'll suggest times by email or WhatsApp"],
             ["Time zone", "GCC (UTC+3)"],
             ["Recruiters", <><Link className="textLink" href="/hire/">CV and one-page summary</Link></>],
             ["Microsoft Learn", <a className="textLink" href={SITE.microsoft_learn} rel="me noopener" target="_blank">Profile and credentials</a>],
