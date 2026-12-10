@@ -2,13 +2,13 @@
 title: "Auditing SharePoint permissions with PowerShell"
 slug: sharepoint-permission-audit-with-powershell
 date: 2026-12-19
-summary: For several companies on one Microsoft 365 tenant, "who has access to what?" took days to answer. A PowerShell permission audit turned it into something you run, not a project you dread. The approach, and a small script to start with.
-description: "How a PowerShell and CSOM permission audit made 'who has access to what?' answerable across several companies, plus a PnP PowerShell starter script."
+summary: In a Microsoft 365 environment shared by several business units, "who has access to what?" took days to answer. A PowerShell permission audit turned it into something you run, not a project you dread. The approach, and a small script to start with.
+description: "How a PowerShell and CSOM permission audit made 'who has access to what?' answerable in minutes, plus a PnP PowerShell starter script."
 tags: [PnP PowerShell, SharePoint Online, Governance, Case study]
 ---
-In one recent project, several companies shared one Microsoft 365 tenant. "Who has access to what?" was a question nobody could answer quickly. Every audit request meant clicking through sites by hand.
+In one recent project, several business units shared one Microsoft 365 environment. "Who has access to what?" was a question nobody could answer quickly. Every audit request meant clicking through sites by hand.
 
-So I built a **PowerShell and CSOM permission audit framework**, and alongside it, **Conditional Access** and **DLP** baselines for the tenant.
+So I built a **PowerShell and CSOM permission audit framework**.
 
 ## What the audit does
 
