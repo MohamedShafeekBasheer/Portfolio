@@ -1,6 +1,7 @@
-import { Component, useEffect, useState } from "react";
+import { Component, useEffect, useRef, useState } from "react";
 import { Link, useRouter } from "./router.jsx";
 import { SITE, withBase } from "./data.js";
+import { trackEvent } from "./analytics.js";
 
 /* ---------- icons (16px line icons, no icon font) ---------- */
 const PATHS = {
@@ -13,6 +14,8 @@ const PATHS = {
   hire: "M2.5 4h11v9h-11zM5.5 7a1.25 1.25 0 1 0 0-.01M4 11c.3-1 1-1.5 1.5-1.5S6.7 10 7 11M9 7h3M9 9.5h3",
   linkedin: "M3 6v7M3 3.2v.1M6.5 13V6M6.5 9c0-1.8 1-3 2.6-3S11.5 7.2 11.5 9v4",
   external: "M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5",
+  chat: "M8 2.5a5.5 5.5 0 0 1 0 11c-.9 0-1.8-.2-2.6-.6L2.5 13.5l.6-2.9A5.5 5.5 0 0 1 8 2.5zM5.5 8h.01M8 8h.01M10.5 8h.01",
+  arrow: "M3.5 8h9M9 4.5L12.5 8 9 11.5",
 };
 export function Icon({ name, size = 16 }) {
   return (
@@ -173,4 +176,55 @@ export class ErrorBoundary extends Component {
       </div></div>
     );
   }
+}
+
+/* ---------- floating WhatsApp button (all pages) ----------
+   Logo path: Simple Icons (CC0), https://simpleicons.org/?q=whatsapp */
+const WA_LOGO = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
+const WA_TEXT = "Hi Mohamed, I found your portfolio and would like to talk about ";
+
+export function WhatsAppFab() {
+  const [open, setOpen] = useState(false);
+  const btn = useRef(null);
+  const panel = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    panel.current?.querySelector("a")?.focus();
+    const onKey = (e) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
+    const onDown = (e) => { if (!panel.current?.contains(e.target) && !btn.current?.contains(e.target)) setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  }, [open]);
+  if (!SITE.whatsapp?.length) return null;
+  return (
+    <div className="waFab">
+      {open && (
+        <div className="waPanel" id="wa-panel" role="dialog" aria-modal="false" aria-labelledby="wa-title" ref={panel}>
+          <div className="waPanelHead">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d={WA_LOGO} /></svg>
+            <p id="wa-title">Chat on WhatsApp</p>
+            <button type="button" className="waClose" aria-label="Close" onClick={() => { setOpen(false); btn.current?.focus(); }}>×</button>
+          </div>
+          <p className="waNote">Messages only, please. Choose a number and your message opens in WhatsApp.</p>
+          <ul className="waList">
+            {SITE.whatsapp.map(([where, num, shown]) => (
+              <li key={num}>
+                <a href={`https://wa.me/${num}?text=${encodeURIComponent(WA_TEXT)}`} target="_blank" rel="noopener noreferrer"
+                  aria-label={`Message on WhatsApp, ${where} number ${shown}`}
+                  onClick={() => { trackEvent(`whatsapp-fab:${where}`); setOpen(false); }}>
+                  <span><span className="waTag">{where}</span><span className="waNum">{shown}</span></span>
+                  <Icon name="arrow" size={14} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <button type="button" ref={btn} className="waButton" aria-label={open ? "Close WhatsApp options" : "Chat on WhatsApp"}
+        aria-expanded={open} aria-controls="wa-panel" aria-haspopup="dialog" onClick={() => setOpen((o) => !o)}>
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d={WA_LOGO} /></svg>
+      </button>
+    </div>
+  );
 }

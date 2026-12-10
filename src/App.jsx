@@ -1,5 +1,5 @@
 import { RouterProvider, useRouter } from "./router.jsx";
-import { ErrorBoundary, Nav, StatusBar, TabBar } from "./components.jsx";
+import { ErrorBoundary, Nav, StatusBar, TabBar, WhatsAppFab } from "./components.jsx";
 import { Route } from "./pages.jsx";
 
 function Shell() {
@@ -15,6 +15,7 @@ function Shell() {
         <StatusBar />
       </main>
       <TabBar />
+      <WhatsAppFab />
     </div>
   );
 }
