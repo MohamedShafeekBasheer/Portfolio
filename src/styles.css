@@ -528,3 +528,13 @@ textarea.input { resize: vertical; min-height: 120px; }
 .tagList { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--ms-space-1); }
 .tagList li { font-size: 0.8125rem; padding: 4px 10px; border: 1px solid var(--ms-hairline-light); border-radius: 999px; }
 .topicNote { margin: var(--ms-space-2) 0 0; font-size: 0.875rem; }
+
+/* contact page */
+.contactWays { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--ms-space-3); margin-bottom: var(--ms-space-4); }
+.contactWay { display: grid; gap: 4px; text-decoration: none; color: inherit; }
+.contactWay strong { font-size: 1.0625rem; }
+.contactWay span:last-child { font-size: 0.875rem; color: var(--ms-text-on-light-muted); overflow-wrap: anywhere; }
+.contactWay:hover strong { text-decoration: underline; }
+.fieldError { margin: 0; font-size: 0.875rem; color: #a3261b; }
+.input[aria-invalid="true"] { border-color: #a3261b; }
+.formPrivacy { margin: var(--ms-space-2) 0 0; font-size: 0.8125rem; color: var(--ms-text-on-light-muted); }

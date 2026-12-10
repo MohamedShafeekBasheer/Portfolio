@@ -572,42 +572,91 @@ function Hire() {
 
 /* ---------------------------------------------------------------- contact */
 
-const TOPICS = ["Microsoft 365 review call", "Career guidance call", "Project enquiry", "Ongoing support enquiry", "Job or contract role", "Something else"];
+const TOPICS = ["Job or contract role", "Project enquiry", "Microsoft 365 review call", "Ongoing support enquiry", "Career guidance call", "Something else"];
+
+/* ---- contact form safety ----
+   Everything here runs in the browser, so it stops casual abuse and mistakes; the form service
+   (Formspree) does the real server-side spam filtering. Nothing a visitor types is ever rendered as
+   HTML on this site (React escapes text), so the form can't be used to inject code into the page. */
+const LIMITS = { name: [2, 80], email: [6, 254], company: [0, 100], link: [0, 300], message: [20, 4000] };
+const MIN_FILL_MS = 3000;        // real people take longer than 3 seconds to fill a form; bots don't
+const RESEND_GAP_MS = 60000;     // one message a minute from the same tab
 const DRAFT_KEY = "contact-draft";
-function readDraft() { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch { return null; } }
-function writeDraft(v) { try { v ? localStorage.setItem(DRAFT_KEY, JSON.stringify(v)) : localStorage.removeItem(DRAFT_KEY); } catch { /* storage blocked */ } }
+const SENT_KEY = "contact-last-sent";
+const store = (() => { try { return window.sessionStorage; } catch { return null; } })();
+function readDraft() { try { return JSON.parse(store?.getItem(DRAFT_KEY) || "null"); } catch { return null; } }
+function writeDraft(v) { try { v ? store?.setItem(DRAFT_KEY, JSON.stringify(v)) : store?.removeItem(DRAFT_KEY); } catch { /* storage blocked */ } }
+// Remove control characters (keeps normal line breaks and tabs) and trim.
+const clean = (v) => String(v || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-‏‪-‮⁦-⁩]/g, "").trim();
+const countLinks = (v) => (v.match(/https?:\/\/|www\./gi) || []).length;
+
+function validate(f) {
+  const e = {};
+  const len = (k) => clean(f[k]).length;
+  if (len("name") < LIMITS.name[0]) e.name = "Please enter your name.";
+  else if (len("name") > LIMITS.name[1] || /https?:|www\.|[<>{}]/i.test(f.name)) e.name = "Please enter just your name.";
+  if (!/^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]{2,}$/.test(clean(f.email)) || len("email") > LIMITS.email[1]) e.email = "Please enter a valid email address, so I can reply.";
+  if (len("company") > LIMITS.company[1] || /[<>{}]/.test(f.company)) e.company = "Please keep this to the company name.";
+  if (clean(f.link) && (!/^https:\/\/[^\s<>"']+$/i.test(clean(f.link)) || len("link") > LIMITS.link[1])) e.link = "Please paste a full link starting with https://";
+  if (len("message") < LIMITS.message[0]) e.message = "Please write a little more: a sentence or two is enough.";
+  else if (len("message") > LIMITS.message[1]) e.message = `Please keep the message under ${LIMITS.message[1]} characters.`;
+  else if (countLinks(f.message) > 3) e.message = "Please include no more than three links.";
+  else if (/<\s*(script|iframe|object|embed|svg|img)\b|javascript:/i.test(f.message)) e.message = "Please send plain text only.";
+  return e;
+}
 
 function Contact() {
   const { navigate } = useRouter();
-  const [form, setForm] = useState({ name: "", email: "", company: "", topic: TOPICS[0], message: "" });
-  const [state, setState] = useState("idle"); // idle | sending | offline | error
+  const [form, setForm] = useState({ name: "", email: "", company: "", link: "", topic: TOPICS[0], message: "" });
+  const [errors, setErrors] = useState({});
+  const [state, setState] = useState("idle"); // idle | sending | offline | error | wait
+  const [startedAt] = useState(() => Date.now());
 
   useEffect(() => {
+    try { localStorage.removeItem(DRAFT_KEY); } catch { /* older versions kept drafts here */ }
     const draft = readDraft();
     const topic = new URLSearchParams(location.search).get("topic");
     setForm((f) => ({ ...f, ...(draft || {}), ...(topic && TOPICS.includes(topic) ? { topic } : {}) }));
   }, []);
 
-  const update = (k) => (e) => { const next = { ...form, [k]: e.target.value }; setForm(next); writeDraft(next); };
-  const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(form.topic)}&body=${encodeURIComponent(
-    `${form.message}\n\n— ${form.name}${form.company ? `, ${form.company}` : ""}\n${form.email}`)}`;
-
-  const formspree = SITE.formspree_id ? `https://formspree.io/f/${SITE.formspree_id}` : "";
+  const update = (k) => (e) => {
+    const next = { ...form, [k]: e.target.value }; setForm(next); writeDraft(next);
+    if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined }));
+  };
+  const body = () => `${clean(form.message)}\n\n${clean(form.link) ? `Link: ${clean(form.link)}\n` : ""}— ${clean(form.name)}${clean(form.company) ? `, ${clean(form.company)}` : ""}\n${clean(form.email)}`;
+  const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(`Website: ${form.topic}`)}&body=${encodeURIComponent(body())}`;
+  const formspree = SITE.formspree_id ? `https://formspree.io/f/${encodeURIComponent(SITE.formspree_id)}` : "";
 
   async function onSubmit(e) {
     e.preventDefault();
+    const el = e.currentTarget;
+    const found = validate(form);
+    setErrors(found);
+    if (Object.keys(found).length) { el.querySelector(`[name="${Object.keys(found)[0]}"]`)?.focus(); return; }
+    // Bot traps: the hidden field is filled, or the form was submitted impossibly fast. Pretend it worked.
+    if (el.elements._gotcha?.value || Date.now() - startedAt < MIN_FILL_MS) { navigate("/thanks/"); return; }
+    const last = Number(store?.getItem(SENT_KEY) || 0);
+    if (Date.now() - last < RESEND_GAP_MS) { setState("wait"); return; }
     if (!formspree) { location.href = mailto; return; }
     if (!navigator.onLine) { setState("offline"); return; }
     setState("sending");
     try {
+      const data = new FormData();
+      data.append("name", clean(form.name));
+      data.append("email", clean(form.email));
+      data.append("company", clean(form.company));
+      data.append("link", clean(form.link));
+      data.append("topic", TOPICS.includes(form.topic) ? form.topic : "Something else");
+      data.append("message", clean(form.message));
+      data.append("_subject", `Website: ${TOPICS.includes(form.topic) ? form.topic : "Message"}`);
+      data.append("_replyto", clean(form.email));
+      data.append("_gotcha", "");
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 12000);
-      const res = await fetch(formspree, {
-        method: "POST", headers: { Accept: "application/json" },
-        body: new FormData(e.currentTarget), signal: ctrl.signal,
-      });
+      const t = setTimeout(() => ctrl.abort(), 15000);
+      const res = await fetch(formspree, { method: "POST", headers: { Accept: "application/json" }, body: data, signal: ctrl.signal, credentials: "omit", referrerPolicy: "no-referrer" });
       clearTimeout(t);
       if (!res.ok) throw new Error(String(res.status));
+      try { store?.setItem(SENT_KEY, String(Date.now())); } catch { /* ignore */ }
       writeDraft(null);
       trackEvent(`contact-form:${form.topic}`);
       navigate("/thanks/");
@@ -616,41 +665,57 @@ function Contact() {
     }
   }
 
+  const field = (k, label, input, opt) => (
+    <div className="formRow">
+      <label htmlFor={`f-${k}`}>{label}{opt && <span className="opt"> (optional)</span>}</label>
+      {input}
+      {errors[k] && <p className="fieldError" id={`f-${k}-err`} role="alert">{errors[k]}</p>}
+    </div>
+  );
+  const aria = (k) => ({ "aria-invalid": errors[k] ? "true" : undefined, "aria-describedby": errors[k] ? `f-${k}-err` : undefined });
+
   return (
     <Page title="Contact" primary={false}>
       <section>
         <h1>Contact</h1>
-        <p className="lede">Tell me what you're working on. A few lines is plenty; I read every message myself.</p>
+        <p className="lede">The quickest way to reach me is the form below or email. I reply by email, usually within one working day (GCC time). I don't take unscheduled calls; if a call would help, I'll reply with a few times that suit both of us.</p>
       </section>
+      <div className="contactWays">
+        <a className="card contactWay" href="#f-name"><span className="cardLabel">Fastest</span><strong>Send a message</strong><span>Use the form below. It takes a minute.</span></a>
+        <a className="card contactWay" href={`mailto:${SITE.email}?subject=${encodeURIComponent("Website enquiry")}`}><span className="cardLabel">Email</span><strong>Email me directly</strong><span>{SITE.email}</span></a>
+        <a className="card contactWay" href={SITE.linkedin} rel="me noopener" target="_blank"><span className="cardLabel">LinkedIn</span><strong>Message me on LinkedIn</strong><span>linkedin.com/in/mdshafeek</span></a>
+      </div>
       <div className="formGrid">
-        <form className="card form" name="contact" method="POST" action={formspree || `mailto:${SITE.email}`} onSubmit={onSubmit}>
-          <input type="hidden" name="_subject" value={`Website: ${form.topic}`} />
-          <p className="hp"><label>Leave this empty <input name="_gotcha" tabIndex={-1} autoComplete="off" /></label></p>
-          <div className="formRow"><label htmlFor="f-name">Your name</label><input id="f-name" className="input" name="name" autoComplete="name" required value={form.name} onChange={update("name")} /></div>
-          <div className="formRow"><label htmlFor="f-email">Email</label><input id="f-email" className="input" name="email" type="email" autoComplete="email" required value={form.email} onChange={update("email")} /></div>
-          <div className="formRow"><label htmlFor="f-company">Company <span className="opt">(optional)</span></label><input id="f-company" className="input" name="company" autoComplete="organization" value={form.company} onChange={update("company")} /></div>
-          <div className="formRow"><label htmlFor="f-topic">Topic</label>
-            <select id="f-topic" className="input" name="topic" value={form.topic} onChange={update("topic")}>{TOPICS.map((t) => <option key={t}>{t}</option>)}</select></div>
-          <div className="formRow"><label htmlFor="f-message">Message</label>
-            <textarea id="f-message" className="input" name="message" rows={6} required value={form.message} onChange={update("message")}
-              placeholder="What you run on Microsoft 365, what's failing, any deadline." /></div>
+        <form className="card form" name="contact" method="POST" action={formspree || `mailto:${SITE.email}`} onSubmit={onSubmit} noValidate>
+          <p className="hp" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabIndex={-1} autoComplete="off" /></label></p>
+          {field("name", "Your name", <input id="f-name" className="input" name="name" autoComplete="name" required maxLength={LIMITS.name[1]} value={form.name} onChange={update("name")} {...aria("name")} />)}
+          {field("email", "Email (I'll reply here)", <input id="f-email" className="input" name="email" type="email" inputMode="email" autoComplete="email" required maxLength={LIMITS.email[1]} value={form.email} onChange={update("email")} {...aria("email")} />)}
+          {field("company", "Company", <input id="f-company" className="input" name="company" autoComplete="organization" maxLength={LIMITS.company[1]} value={form.company} onChange={update("company")} {...aria("company")} />, true)}
+          {field("topic", "What is it about?", <select id="f-topic" className="input" name="topic" value={form.topic} onChange={update("topic")}>{TOPICS.map((t) => <option key={t}>{t}</option>)}</select>)}
+          {field("link", "Link to the job or project", <input id="f-link" className="input" name="link" type="url" inputMode="url" placeholder="https://" maxLength={LIMITS.link[1]} value={form.link} onChange={update("link")} {...aria("link")} />, true)}
+          {field("message", "Message", <textarea id="f-message" className="input" name="message" rows={6} required maxLength={LIMITS.message[1]} value={form.message} onChange={update("message")} {...aria("message")}
+              placeholder="For a role: the job title, location and a link. For a project: what you run on Microsoft 365, what's not working, and any deadline." />)}
           <div className="formFoot">
             <button className="button buttonPrimary" type="submit" disabled={state === "sending"}>
               {state === "sending" ? <><span className="spinner" aria-hidden="true" />Sending</> : "Send message"}
             </button>
             {state === "idle" && <span className="muted">{formspree ? "Goes straight to my inbox." : "Opens your email app with the message ready."}</span>}
           </div>
-          {state === "offline" && <p className="notice" role="status">You're offline. Your message is saved on this device. Send it again when you're back online, or <a href={mailto}>send it by email</a>.</p>}
-          {state === "error" && <p className="notice" role="alert">That didn't go through. Your message is saved. Try again, or <a href={mailto}>send it by email</a>.</p>}
+          <p className="formPrivacy">{formspree
+            ? "Your message is sent securely (HTTPS) to my inbox through Formspree, a form service. It isn't stored on this website, and I don't share it."
+            : "Your message opens in your own email app, ready to send. Nothing is stored on this website."} Please don't send passwords or confidential documents through this form.</p>
+          {state === "wait" && <p className="notice" role="status">Your last message was sent less than a minute ago. Please wait a moment before sending another.</p>}
+          {state === "offline" && <p className="notice" role="status">You're offline. Your message is saved in this tab. Send it again when you're back online, or <a href={mailto}>send it by email</a>.</p>}
+          {state === "error" && <p className="notice" role="alert">That didn't go through. Your message is saved in this tab. Try again, or <a href={mailto}>send it by email</a>.</p>}
         </form>
         <aside className="card">
-          <p className="cardLabel">Direct</p>
+          <p className="cardLabel">Good to know</p>
           <Defs items={[
-            ["Email", <a className="textLink" href={`mailto:${SITE.email}`}>{SITE.email}</a>],
-            ["LinkedIn", <a className="textLink" href={SITE.linkedin} rel="me noopener" target="_blank">linkedin.com/in/mdshafeek</a>],
+            ["Replies", "By email, usually within one working day"],
+            ["Calls", "By appointment only. I'll suggest times by email"],
+            ["Time zone", "GCC (UTC+3)"],
+            ["Recruiters", <><Link className="textLink" href="/hire/">CV and one-page summary</Link></>],
             ["Microsoft Learn", <a className="textLink" href={SITE.microsoft_learn} rel="me noopener" target="_blank">Profile and credentials</a>],
-            ["Based in", SITE.location],
-            ["Open to", "Remote consulting worldwide, contracts, and full-time roles abroad (relocating with family)"],
           ]} />
         </aside>
       </div>
