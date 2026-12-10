@@ -79,7 +79,7 @@
       ],
       [
         "Can you work with our existing systems?",
-        "Yes, within what they allow. I've connected Microsoft 365 to Dynamics 365 F&O, DocuSign, Azure SQL and on-premises data through standard connectors, REST APIs and Azure Functions."
+        "Yes, within what they allow. I've connected Microsoft 365 to ERP, e-signature and database systems through standard connectors, REST APIs and Azure Functions."
       ],
       [
         "Do you work remotely?",
@@ -168,7 +168,6 @@
       "dynamics-365-invoice-integration",
       "finance-capex-approval-system",
       "client-application-suite",
-      "genai-internal-assistant",
       "internal-audit-observation-platform"
     ],
     "faq": [
@@ -382,7 +381,6 @@
       "google-workspace-to-microsoft-365-migration",
       "contract-management-platform",
       "finance-capex-approval-system",
-      "genai-internal-assistant",
       "group-document-migration"
     ],
     "faq": [
@@ -610,7 +608,7 @@
       ],
       [
         "Can SPFx connect to our internal database?",
-        "Yes, through a secure API such as an Azure Function, rather than from the browser directly. I've built this for a live data warehouse."
+        "Yes, through a secure API such as an Azure Function, rather than from the browser directly."
       ],
       [
         "Who owns the code?",
@@ -811,8 +809,7 @@
       "finance-capex-approval-system",
       "google-workspace-to-microsoft-365-migration",
       "permission-audit-and-security-hardening",
-      "infopath-to-spfx-modernisation",
-      "genai-internal-assistant"
+      "infopath-to-spfx-modernisation"
     ],
     "faq": [
       [
@@ -1131,7 +1128,6 @@
       "enterprise-risk-and-workflow-apps",
       "client-application-suite",
       "intranet-world-clock-and-weather-web-parts",
-      "genai-internal-assistant",
       "finance-capex-approval-system"
     ],
     "faq": [
