@@ -3,7 +3,7 @@ import { Link, useRouter } from "./router.jsx";
 import { POSTS, SITE, TOPICS as AREAS, WORK, findCase, findPost, findTopic, withBase } from "./data.js";
 import { getCachedNote, loadNote } from "./notes.js";
 import { trackEvent } from "./analytics.js";
-import { Header, Portrait, StatusPill } from "./components.jsx";
+import { Header, Icon, Portrait, StatusPill } from "./components.jsx";
 
 function Page({ title, crumb, primary, children }) {
   return (
@@ -681,21 +681,36 @@ function Contact() {
         <p className="lede">The quickest way to reach me is the form below or email. I reply by email or WhatsApp, usually within one working day (GCC time). I don't take unscheduled calls; if a call would help, I'll reply with a few times that suit both of us.</p>
       </section>
       <div className="contactWays">
-        <a className="card contactWay" href="#f-name"><span className="cardLabel">Fastest</span><strong>Send a message</strong><span>Use the form below. It takes a minute.</span></a>
-        <a className="card contactWay" href={`mailto:${SITE.email}?subject=${encodeURIComponent("Website enquiry")}`}><span className="cardLabel">Email</span><strong>Email me directly</strong><span>{SITE.email}</span></a>
-        <a className="card contactWay" href={SITE.linkedin} rel="me noopener" target="_blank"><span className="cardLabel">LinkedIn</span><strong>Message me on LinkedIn</strong><span>linkedin.com/in/mdshafeek</span></a>
+        <a className="card cw" href="#f-name">
+          <span className="cwIcon"><Icon name="writing" size={18} /></span>
+          <span className="cwBody"><strong>Send a message</strong><span>Use the form below. It takes a minute.</span></span>
+          <span className="cwGo">Write a message <Icon name="arrow" size={14} /></span>
+        </a>
+        <a className="card cw" href={`mailto:${SITE.email}?subject=${encodeURIComponent("Website enquiry")}`}>
+          <span className="cwIcon"><Icon name="contact" size={18} /></span>
+          <span className="cwBody"><strong>Email</strong><span>{SITE.email.split("@")[0]}@<wbr />{SITE.email.split("@")[1]}</span></span>
+          <span className="cwGo">Send an email <Icon name="arrow" size={14} /></span>
+        </a>
+        <a className="card cw" href={SITE.linkedin} rel="me noopener" target="_blank">
+          <span className="cwIcon"><Icon name="linkedin" size={18} /></span>
+          <span className="cwBody"><strong>LinkedIn</strong><span>Message me directly on LinkedIn.</span></span>
+          <span className="cwGo">Open LinkedIn <Icon name="external" size={14} /></span>
+        </a>
         {SITE.whatsapp?.length > 0 && (
-          <div className="card contactWay">
-            <span className="cardLabel">WhatsApp</span><strong>Chat on WhatsApp</strong>
-            <span>Messages only, please. I'll reply when I can.</span>
-            <div className="waLinks">
+          <div className="card cw">
+            <span className="cwIcon"><Icon name="chat" size={18} /></span>
+            <span className="cwBody"><strong>WhatsApp</strong><span>Messages only, no calls please.</span></span>
+            <ul className="cwRows">
               {SITE.whatsapp.map(([where, num, shown]) => (
-                <a key={num} className="button buttonGhost" rel="noopener noreferrer" target="_blank"
-                  href={`https://wa.me/${num}?text=${encodeURIComponent("Hi Mohamed, I found your portfolio and would like to talk about ")}`}
-                  aria-label={`WhatsApp ${where}: ${shown} (opens WhatsApp)`}
-                  onClick={() => trackEvent(`whatsapp:${where}`)}>{where} · {shown}</a>
+                <li key={num}>
+                  <a rel="noopener noreferrer" target="_blank"
+                    href={`https://wa.me/${num}?text=${encodeURIComponent("Hi Mohamed, I found your portfolio and would like to talk about ")}`}
+                    aria-label={`Chat on WhatsApp, ${where} number ${shown}`} onClick={() => trackEvent(`whatsapp:${where}`)}>
+                    <span className="cwRowText"><span className="cwTag">{where}</span><span className="cwNum">{shown}</span></span><Icon name="arrow" size={14} />
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
       </div>
