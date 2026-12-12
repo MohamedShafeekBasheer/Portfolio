@@ -67,6 +67,7 @@ const PERSON = {
   name: SITE.name,
   ...(SITE.alternate_names.length ? { alternateName: SITE.alternate_names } : {}),
   jobTitle: SITE.role,
+  worksFor: { "@type": "Organization", name: "Wakil Group", alternateName: "مجموعة وكيل", url: "https://www.wakilgroup.com/" },
   description: SITE.summary,
   url: `${URL_BASE}/`,
   image: `${URL_BASE}/img/portrait-card-hero.jpg`,
