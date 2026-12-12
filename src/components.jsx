@@ -55,13 +55,43 @@ export function Clock() {
   return <span className="mono">{t}</span>;
 }
 
+/* ---------- Wakil Group signet and founder card ---------- */
+const BEZEL = Array.from({ length: 16 }, (_, i) => {
+  const a = (i / 16) * Math.PI * 2, x = 50 + 36.5 * Math.cos(a), y = 50 + 36.5 * Math.sin(a);
+  return { x: +(x - 1.6).toFixed(2), y: +(y - 1.6).toFixed(2), r: +((a * 180) / Math.PI + 45).toFixed(1), cx: +x.toFixed(2), cy: +y.toFixed(2) };
+});
+export function Signet({ gem = "#e9a46a" }) {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="6" />
+      {BEZEL.map((b) => <rect key={b.r} x={b.x} y={b.y} width="3.2" height="3.2" transform={`rotate(${b.r} ${b.cx} ${b.cy})`} fill="currentColor" />)}
+      <path d="M25.5 37 L36.5 69 L50 47.5 L63.5 69 L74.5 37" fill="none" stroke="currentColor" strokeWidth="8.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M50 27 L54.5 33.5 L50 40 L45.5 33.5 Z" fill={gem} />
+    </svg>
+  );
+}
+
+export function FounderCard() {
+  return (
+    <section className="founderCard" aria-label="Founder of Wakil Group">
+      <Signet />
+      <div>
+        <p className="eyebrow">Founder</p>
+        <h2>Wakil Group <span className="ar" lang="ar">مجموعة وكيل</span></h2>
+        <p>I founded Wakil Group: Microsoft 365 and AI solutions for organisations, built to be trusted. Wakil (وكيل) is the one you entrust to act for you.</p>
+      </div>
+      <a className="button" href="https://www.wakilgroup.com/" rel="noopener">Visit wakilgroup.com</a>
+    </section>
+  );
+}
+
 export function Nav() {
   const { path } = useRouter();
   return (
     <nav className="nav" aria-label="Main">
       <Link className="brand" href="/" aria-label={`${SITE.name} — home`}>
-        <span className="brandMark" aria-hidden="true">MS</span>
-        <span className="brandName"><strong>{SITE.name}</strong><span>SharePoint &amp; M365 Consultant</span></span>
+        <span className="brandMark signet" aria-hidden="true"><Signet /></span>
+        <span className="brandName"><strong>{SITE.name}</strong><span>Founder, Wakil Group</span></span>
       </Link>
 
       <div className="navGroup">

@@ -3,7 +3,7 @@ import { Link, useRouter } from "./router.jsx";
 import { POSTS, SITE, TOPICS as AREAS, WORK, findCase, findPost, findTopic, withBase } from "./data.js";
 import { getCachedNote, loadNote } from "./notes.js";
 import { trackEvent } from "./analytics.js";
-import { Header, Icon, Portrait, StatusPill } from "./components.jsx";
+import { FounderCard, Header, Icon, Portrait, StatusPill } from "./components.jsx";
 
 function Page({ title, crumb, primary, children }) {
   return (
@@ -98,11 +98,11 @@ function Defs({ items }) {
 function Home() {
   return (
     <Page title="Overview">
-      <section className="intro">
+      <section className="intro dusk">
         <Portrait eager />
         <div>
           {/* The name is the page's main heading (for search), styled as the small label above the headline. */}
-          <h1 className="eyebrow introName">{SITE.name} · {SITE.role}</h1>
+          <h1 className="eyebrow introName">{SITE.name} · {SITE.role} · Founder, Wakil Group</h1>
           <p className="introHeadline">{SITE.headline}</p>
           <p className="lede">{SITE.intro[0]}</p>
           <div className="introActions">
@@ -113,6 +113,8 @@ function Home() {
           <p className="openTo"><strong>Open to:</strong> {SITE.target_roles.slice(0, 5).join(" · ")} — in the GCC and Middle East, Singapore, India or remote. Transferable residence visa.</p>
         </div>
       </section>
+
+      <FounderCard />
 
       <section aria-label="Key figures" className="cardGrid">
         {SITE.numbers.map(([label, n, meta]) => (
@@ -366,6 +368,10 @@ function About() {
         </header>
         <section className="reportSection">
           <div className="reportBody">{SITE.about.map((p) => <p key={p}>{p}</p>)}</div>
+        </section>
+        <section className="reportSection">
+          <h2 className="reportHeading">Founder, Wakil Group</h2>
+          <div className="reportBody"><p>I'm the founder of <a className="textLink" href="https://www.wakilgroup.com/" rel="noopener">Wakil Group</a> (مجموعة وكيل), a company for Microsoft 365 and AI solutions that organisations can trust. Wakil means the one you entrust to act for you.</p></div>
         </section>
         <section className="reportSection">
           <h2 className="reportHeading">Where I'll work</h2>

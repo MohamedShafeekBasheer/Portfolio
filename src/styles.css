@@ -1,5 +1,12 @@
+/* Desert Dusk fonts (self-hosted, SIL Open Font Licence: see /fonts/) */
+@font-face { font-family: 'Readex Pro'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/readex-pro-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Readex Pro'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/readex-pro-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Readex Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/readex-pro-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/syne-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 800; font-display: swap; src: url('/fonts/syne-latin-800-normal.woff2') format('woff2'); }
+
 /* =============================================================================
-   Mohamed Shafeek — portfolio, on the Horizon design system.
+   Mohamed Shafeek — portfolio, in the Wakil Group "Desert Dusk" theme.
    A dark application frame wrapping light content surfaces. Hierarchy from
    weight and spacing; accent used rarely. Components never use raw hex —
    only the tokens below.
@@ -7,25 +14,25 @@
 
 :root {
   /* --- Brand --- */
-  --ms-black: #0b0b0b;
-  --ms-lime: #c0ff72;
-  --ms-olive: #1e2516;
+  --ms-black: #2b1b3d;
+  --ms-lime: #e9a46a;
+  --ms-olive: #6b2f4f;
   --ms-white: #ffffff;
-  --ms-gray: #a7a7a7;
-  --ms-mist: #f3f5f0;
+  --ms-gray: #d9b9a6;
+  --ms-mist: #f3e3c3;
   --ms-warning: #b7791f;
   --ms-critical: #c0392b;
 
   /* --- Derived neutrals --- */
-  --ms-black-raised: #141414;
-  --ms-black-hover: #1c1c1c;
-  --ms-olive-raised: #273020;
-  --ms-hairline-dark: rgba(255, 255, 255, 0.09);
-  --ms-hairline-light: rgba(11, 11, 11, 0.1);
-  --ms-mist-raised: #ffffff;
-  --ms-mist-sunken: #e9ece4;
-  --ms-ink: #14170f;
-  --ms-ink-muted: #5b6155;
+  --ms-black-raised: #38244d;
+  --ms-black-hover: #432c5a;
+  --ms-olive-raised: #7a3a5c;
+  --ms-hairline-dark: rgba(243, 227, 195, 0.14);
+  --ms-hairline-light: rgba(43, 27, 61, 0.14);
+  --ms-mist-raised: #fbf1dd;
+  --ms-mist-sunken: #ead6ae;
+  --ms-ink: #2b1b3d;
+  --ms-ink-muted: #6b2f4f;
 
   /* --- Semantic surfaces --- */
   --ms-surface-shell: var(--ms-black);
@@ -39,7 +46,7 @@
   --ms-text-on-light-muted: var(--ms-ink-muted);
   --ms-accent: var(--ms-lime);
   --ms-accent-ink: var(--ms-black);
-  --ms-accent-dim: #8fbf55;
+  --ms-accent-dim: #f0b985;
 
   /* --- Status --- */
   --ms-sev-critical: var(--ms-critical);
@@ -52,11 +59,11 @@
   --ms-sev-healthy-bg: #e6f5d3;
 
   --ms-focus-ring: var(--ms-lime);
-  --ms-selection-bg: rgba(192, 255, 114, 0.28);
+  --ms-selection-bg: rgba(233, 164, 106, 0.35);
 
   /* --- Type: system stack, no web request --- */
-  --ms-font-ui: 'Inter', 'Aptos', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --ms-font-display: 'Aptos Display', 'Inter', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --ms-font-ui: 'Readex Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ms-font-display: 'Syne', 'Readex Pro', 'Segoe UI', system-ui, sans-serif;
   --ms-font-mono: 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 
   --ms-size-display: 2.25rem;
@@ -88,12 +95,12 @@
   --ms-space-8: 4rem;
 
   /* --- Shape --- */
-  --ms-radius-sm: 3px;
-  --ms-radius-md: 6px;
-  --ms-radius-lg: 10px;
+  --ms-radius-sm: 8px;
+  --ms-radius-md: 12px;
+  --ms-radius-lg: 16px;
   --ms-radius-pill: 999px;
-  --ms-shadow-card: 0 1px 2px rgba(11, 11, 11, 0.06);
-  --ms-shadow-raised: 0 4px 16px rgba(11, 11, 11, 0.12);
+  --ms-shadow-card: 0 1px 2px rgba(43, 27, 61, 0.08);
+  --ms-shadow-raised: 0 10px 28px rgba(43, 27, 61, 0.18);
 
   /* --- Layout --- */
   --ms-nav-width: 232px;
@@ -586,3 +593,62 @@ a.cw:hover .cwGo { text-decoration: underline; text-underline-offset: 3px; }
 }
 @media (max-width: 640px) { .waFab { right: 16px; bottom: calc(var(--ms-tabbar-height) + env(safe-area-inset-bottom) + 14px); } .waButton { width: 52px; height: 52px; } }
 @media print { .waFab { display: none; } }
+
+/* =============================================================================
+   Desert Dusk: the Wakil Group look (plum, wine, clay, apricot, sand)
+   ============================================================================= */
+:root { --ms-clay: #c4502a; --ms-wine: #6b2f4f; --ms-apricot: #e9a46a; }
+h1, h2, h3, .cardValue, .introHeadline { font-family: var(--ms-font-display); font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-weight: 700; }
+.nav { background: linear-gradient(180deg, #24162f 0%, #2b1b3d 55%, #3a2147 100%); }
+.brandMark.signet { width: 34px; height: 34px; background: none; color: var(--ms-sand, #f3e3c3); border-radius: 0; }
+.brandMark.signet svg { width: 34px; height: 34px; display: block; }
+.navItemActive::before { background: var(--ms-apricot); }
+.header { background: color-mix(in srgb, #2b1b3d 94%, transparent); backdrop-filter: blur(8px); }
+.buttonPrimary { background: var(--ms-apricot); color: #2b1b3d; }
+.buttonPrimary:hover { background: #f0b985; }
+.buttonGhost:hover { background: var(--ms-mist-sunken); }
+.content .buttonGhost { border-color: rgba(43, 27, 61, 0.22); }
+.textLink, .sectionHead a { text-decoration-color: rgba(196, 80, 42, 0.45); }
+.textLink:hover, .sectionHead a:hover { color: var(--ms-clay); }
+.eyebrow, .cardLabel { color: var(--ms-clay); }
+.cardValue { color: var(--ms-clay); }
+.statusPillDark { background: rgba(233, 164, 106, 0.16); color: var(--ms-apricot); }
+.statusBar { background: #2b1b3d; color: #d9b9a6; border-top: 0; }
+.statusBar a { color: #f3e3c3; }
+.cwIcon { background: #2b1b3d; color: var(--ms-apricot); }
+
+/* the overview hero: a dusk sky behind the intro */
+.intro.dusk {
+  position: relative; overflow: hidden; color: #f3e3c3; border: 0;
+  background:
+    radial-gradient(circle at 86% 118%, rgba(255, 215, 168, 0.95) 0 9%, rgba(255, 215, 168, 0.35) 15%, transparent 34%),
+    linear-gradient(180deg, #24162f 0%, #2b1b3d 26%, #6b2f4f 60%, #c4502a 88%, #e9a46a 100%);
+}
+.intro.dusk::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 55%; pointer-events: none;
+  background-image: radial-gradient(1.4px 1.4px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 32%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 47% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 63% 26%, #fff 50%, transparent 51%), radial-gradient(1.6px 1.6px at 78% 10%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 88% 30%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 94% 16%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 36% 8%, #fff 50%, transparent 51%);
+  opacity: .7; }
+.intro.dusk::after { content: ''; position: absolute; left: -5%; right: -5%; bottom: -1px; height: 64px; pointer-events: none;
+  background: radial-gradient(120% 100% at 20% 100%, #7d2c3b 60%, transparent 61%), radial-gradient(90% 100% at 78% 100%, #4a1f3f 62%, transparent 63%); opacity: .85; }
+.intro.dusk > * { position: relative; z-index: 1; }
+.intro.dusk .lede, .intro.dusk .openTo { color: #f6e6d4; }
+.intro.dusk .introName { color: #ffd9b0; }
+.intro.dusk .introHeadline { color: #f3e3c3; }
+.intro.dusk .buttonGhost { color: #f3e3c3; border-color: rgba(243, 227, 195, 0.5); }
+.intro.dusk .buttonGhost:hover { background: rgba(243, 227, 195, 0.12); }
+.intro.dusk .openTo strong { color: #fff; }
+.intro.dusk { padding-bottom: calc(var(--ms-space-5) + 48px); }
+.intro.dusk .portrait img { border: 2px solid rgba(243, 227, 195, 0.6); }
+
+/* founder of Wakil Group */
+.founderCard { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--ms-space-4); align-items: center;
+  padding: var(--ms-space-5); border-radius: var(--ms-radius-lg); color: #f3e3c3;
+  background: radial-gradient(90% 140% at 90% 10%, #6b2f4f, #2b1b3d 70%); }
+.founderCard svg { width: 72px; height: 72px; color: #f3e3c3; }
+.founderCard .eyebrow { color: #e9a46a; margin-bottom: var(--ms-space-1); }
+.founderCard h2 { font-size: 1.5rem; margin: 0 0 var(--ms-space-1); color: #f3e3c3; }
+.founderCard p { margin: 0; color: #ecd5c2; max-width: 60ch; }
+.founderCard .ar { font-family: inherit; color: #e9a46a; }
+.founderCard .button { background: #f3e3c3; color: #2b1b3d; }
+.founderCard .button:hover { background: #fff4df; }
+@media (max-width: 760px) { .founderCard { grid-template-columns: 56px minmax(0, 1fr); } .founderCard svg { width: 56px; height: 56px; } .founderCard .button { grid-column: 1 / -1; justify-self: start; } }
